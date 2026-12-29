@@ -1217,11 +1217,11 @@
         const W = window.innerWidth, H = Math.max(1, window.innerHeight), footer = document.querySelector('footer');
         const top = 152, bottom = (footer ? footer.offsetHeight : 230) + 26, room = Math.max(H * 0.3, H - top - bottom);
         const tan = Math.tan((camera.fov * Math.PI) / 360);
-        camHome.z = clampNum(Math.max((3.05 * H) / (room * 2 * tan), 1.2 / (tan * aspect)), 7.2, 15);
+        camHome.z = clampNum(Math.max((3.4 * H) / (room * 2 * tan), 1.2 / (tan * aspect)), 7.2, 15);
         camHome.y = 1.35 + camHome.z * 0.13;
         camera.position.set(0, camHome.y, camHome.z);
         camera.lookAt(0, 1.38, 0);
-        camera.setViewOffset(W, H, 0, H / 2 - (top + room / 2), W, H);
+        camera.setViewOffset(W, H, 0, H / 2 - (top + room * 0.445), W, H);
         camera.updateProjectionMatrix();
       }
       updateCameraFraming();
