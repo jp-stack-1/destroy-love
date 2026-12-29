@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>너를 사랑해</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+KR:wght@500;700;900&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 12px 36px rgba(30, 41, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #f5f3ff 0%, #fce7f3 42%, #ffedd5 100%);
+      color: #0f172a;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .glass-pill {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Fever vignette */
+    #fever-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      box-shadow: inset 0 0 110px 28px rgba(236, 72, 153, 0.52), inset 0 0 50px 10px rgba(245, 158, 11, 0.45);
+    }
+    body.fever-mode #fever-vignette {
+      opacity: 1;
+      animation: vignettePulse 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes vignettePulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.15); }
+    }
+
+    /* HP shimmer */
+    .hp-shimmer {
+      background: linear-gradient(90deg, #fb7185, #f43f5e, #fb923c, #fb7185);
+      background-size: 200% 100%;
+      animation: shimmerMove 2.2s linear infinite;
+    }
+    @keyframes shimmerMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* Ultimate ready pulse */
+    @keyframes ultReadyPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(244, 63, 94, 0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 12px 32px rgba(245, 158, 11, 0.65); }
+    }
+    .ult-ready {
+      background: linear-gradient(135deg, #f43f5e, #ec4899, #f59e0b) !important;
+      color: #ffffff !important;
+      animation: ultReadyPulse 0.68s ease-in-out infinite;
+    }
+
+    /* Kinetic Combo */
+    @keyframes comboPop {
+      0% { transform: scale(1.42) rotate(-5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .combo-pop { animation: comboPop 0.16s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Speech Bubble */
+    @keyframes bubbleFloat {
+      0% { opacity: 0; transform: translate(-50%, 14px) scale(0.75); }
+      18% { opacity: 1; transform: translate(-50%, 0px) scale(1.05); }
+      32% { opacity: 1; transform: translate(-50%, -2px) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -32px) scale(0.92); }
+    }
+    .speech-bubble {
+      position: fixed;
+      z-index: 20;
+      pointer-events: none;
+      animation: bubbleFloat 1.2s ease-out forwards;
+      white-space: nowrap;
+    }
+
+    /* Floating Damage Number */
+    @keyframes dmgPop {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.75); }
+      28% { transform: translate(-50%, -24px) scale(1.22); }
+      100% { opacity: 0; transform: translate(-50%, -62px) scale(0.9); }
+    }
+    .damage-num {
+      position: fixed;
+      z-index: 22;
+      pointer-events: none;
+      font-weight: 900;
+      text-shadow: 0 2px 0 #fff, 0 4px 12px rgba(15, 23, 42, 0.18);
+      animation: dmgPop 0.72s ease-out forwards;
+    }
+
+    /* Cut-in Banner */
+    @keyframes cutinSlide {
+      0% { transform: translateY(-50%) translateX(-115%) skewX(-10deg); opacity: 0; }
+      16% { transform: translateY(-50%) translateX(0%) skewX(-10deg); opacity: 1; }
+      82% { transform: translateY(-50%) translateX(0%) skewX(-10deg); opacity: 1; }
+      100% { transform: translateY(-50%) translateX(115%) skewX(-10deg); opacity: 0; }
+    }
+    .cutin-anim { animation: cutinSlide 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Target & Weapon active states */
+    .target-pill.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.22);
+    }
+    .weapon-btn.active {
+      background: linear-gradient(135deg, #fff1f2, #fef3c7);
+      border-color: #f43f5e;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(244, 63, 94, 0.2);
+    }
+
+    /* Spotify-Wrapped style modal card */
+    .wrapped-card {
+      background: linear-gradient(145deg, #0f172a 0%, #312e81 48%, #9d174d 100%);
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <!-- 3D Viewport -->
+  <div id="canvas-container"></div>
+  <div id="fever-vignette"></div>
+
+  <!-- Welcome Overlay (First Screen) -->
+  <div id="welcome-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/25 backdrop-blur-md p-4 transition-opacity duration-300">
+    <div class="glass-pill w-full max-w-sm rounded-3xl p-6 text-center border-2 border-white/90 shadow-2xl">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 text-xs font-extrabold text-rose-500 mb-3 shadow-sm">
+        <span>💖</span>
+        <span id="welcome-brand">너를 사랑해</span>
+      </div>
+      <h1 id="welcome-title" class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 leading-snug mb-4">
+        사랑할(파괴) 대상의 이름을 설정하세요
+      </h1>
+      <div class="bg-white/90 rounded-2xl px-3.5 py-2.5 border border-slate-200/90 shadow-inner mb-4 flex items-center gap-2">
+        <span class="text-base">🎯</span>
+        <input
+          id="welcome-input"
+          type="text"
+          maxlength="14"
+          value=""
+          placeholder="예: 해고통지서, 월요일, 야근"
+          class="w-full bg-transparent outline-none text-base font-extrabold text-slate-900 placeholder:text-slate-400"
+        />
+      </div>
+      <button
+        id="welcome-start-btn"
+        class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 text-white font-black text-base shadow-lg hover:scale-[1.02] active:scale-[0.98] transition"
+      >
+        시작하기 💖
+      </button>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="fixed top-3 left-3 right-3 z-30 flex flex-col gap-2 max-w-4xl mx-auto pointer-events-none">
+    <!-- Row 1: Brand Title + Coins + Languages + Audio Toggles -->
+    <div class="flex items-center justify-between gap-2 pointer-events-auto">
+      <div class="glass-pill rounded-2xl px-3.5 py-2 flex items-center gap-2 min-w-0">
+        <span class="text-lg leading-none">💖</span>
+        <span id="brand-title" class="text-sm sm:text-base font-black tracking-tight text-slate-900 truncate">너를 사랑해</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Coins -->
+        <div class="glass-pill rounded-2xl px-3 py-1.5 flex items-center gap-1.5">
+          <span class="text-sm">🪙</span>
+          <span id="coin-val" class="text-sm font-extrabold text-amber-600">0</span>
+        </div>
+
+        <!-- 4 Languages -->
+        <div class="glass-pill rounded-2xl p-1 flex items-center gap-0.5">
+          <button data-lang="ko" class="lang-btn px-2 py-1 rounded-xl text-[11px] font-extrabold bg-slate-900 text-white transition">KO</button>
+          <button data-lang="en" class="lang-btn px-2 py-1 rounded-xl text-[11px] font-extrabold text-slate-600 hover:bg-white/60 transition">EN</button>
+          <button data-lang="ja" class="lang-btn px-2 py-1 rounded-xl text-[11px] font-extrabold text-slate-600 hover:bg-white/60 transition">JA</button>
+          <button data-lang="zh" class="lang-btn px-2 py-1 rounded-xl text-[11px] font-extrabold text-slate-600 hover:bg-white/60 transition">ZH</button>
+        </div>
+
+        <!-- SFX & Voice Mute -->
+        <button id="sfx-btn" class="glass-pill w-9 h-9 rounded-2xl flex items-center justify-center text-base hover:scale-105 active:scale-95 transition" title="SFX">🔊</button>
+        <button id="voice-btn" class="glass-pill w-9 h-9 rounded-2xl flex items-center justify-center text-base hover:scale-105 active:scale-95 transition" title="Voice">🗣️</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Target Name Input + HP Bar -->
+    <div class="glass-pill rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pointer-events-auto">
+      <div class="flex items-center gap-2 bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200/80 sm:w-52">
+        <span class="text-sm">🎯</span>
+        <input
+          id="target-input"
+          type="text"
+          maxlength="14"
+          value=""
+          placeholder="예: 해고통지서, 월요일, 야근"
+          class="w-full bg-transparent outline-none text-xs sm:text-sm font-extrabold text-slate-900 placeholder:text-slate-400"
+        />
+      </div>
+
+      <div class="flex-1 flex items-center gap-2">
+        <span id="lbl-hp" class="text-[11px] font-black text-slate-600 w-7">HP</span>
+        <div class="flex-1 h-4 bg-slate-200/85 rounded-full overflow-hidden relative shadow-inner">
+          <div id="hp-fill" class="h-full hp-shimmer transition-all duration-150" style="width: 100%;"></div>
+          <span id="hp-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">1000 / 1000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Scrollable 11 Targets Selector Bar -->
+    <div id="target-selector" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 pointer-events-auto"></div>
+  </header>
+
+  <!-- Kinetic Combo Counter -->
+  <div id="combo-box" class="pointer-events-none fixed top-40 right-4 sm:right-8 z-20 opacity-0 transition-opacity duration-200">
+    <div class="glass-pill rounded-2xl px-3.5 py-1.5 flex items-baseline gap-1.5">
+      <span id="combo-num" class="text-3xl sm:text-4xl font-black text-rose-500 leading-none">0</span>
+      <span class="text-xs font-black tracking-wider text-slate-700">HIT!</span>
+    </div>
+  </div>
+
+  <!-- Fever Cut-in Banner -->
+  <div id="fever-cutin" class="pointer-events-none hidden fixed left-0 right-0 top-1/2 z-40">
+    <div id="fever-banner" class="w-full py-4 sm:py-6 text-center bg-gradient-to-r from-rose-600 via-pink-500 to-amber-500 border-y-4 border-white shadow-2xl">
+      <span id="fever-text" class="text-2xl sm:text-4xl font-black text-white tracking-wider drop-shadow-md">🔥 피버 타임! 🔥</span>
+    </div>
+  </div>
+
+  <!-- Speech Bubble & Damage Layer -->
+  <div id="fx-layer" class="pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
+
+  <!-- Bottom Action Bar & Weapon Dock -->
+  <footer class="fixed bottom-3 left-3 right-3 z-30 flex flex-col items-center gap-2 max-w-md mx-auto pointer-events-none">
+    <!-- Rage Gauge + Ultimate Button -->
+    <div class="glass-pill w-full rounded-2xl p-1.5 flex items-center gap-2 pointer-events-auto">
+      <div class="flex-1 h-7 bg-slate-200/90 rounded-xl overflow-hidden relative shadow-inner">
+        <div id="rage-fill" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-all duration-100" style="width: 0%;"></div>
+        <span id="rage-text" class="absolute inset-0 flex items-center justify-center text-[11px] font-black text-slate-800">0%</span>
+      </div>
+      <button id="ult-btn" disabled class="px-3.5 py-1.5 rounded-xl bg-slate-300 text-slate-500 text-xs font-black whitespace-nowrap transition cursor-not-allowed">
+        🔥 필살기
+      </button>
+    </div>
+
+    <!-- 3 Weapons Dock -->
+    <div class="glass-pill rounded-3xl p-1.5 grid grid-cols-3 gap-1.5 w-full pointer-events-auto">
+      <button data-weapon="hammer" class="weapon-btn active border-2 border-transparent rounded-2xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="text-2xl leading-none">🔨</span>
+        <span id="wpn-hammer" class="text-[11px] font-extrabold text-slate-800">뿅망치</span>
+      </button>
+      <button data-weapon="slipper" class="weapon-btn border-2 border-transparent rounded-2xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="text-2xl leading-none">🩴</span>
+        <span id="wpn-slipper" class="text-[11px] font-extrabold text-slate-800">슬리퍼</span>
+      </button>
+      <button data-weapon="keyboard" class="weapon-btn border-2 border-transparent rounded-2xl py-2 px-2 flex flex-col items-center justify-center gap-0.5 transition">
+        <span class="text-2xl leading-none">⌨️</span>
+        <span id="wpn-keyboard" class="text-[11px] font-extrabold text-slate-800">키보드</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Spotify-Wrapped Style KO Summary Report Modal -->
+  <div id="ko-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-md p-4">
+    <div class="wrapped-card w-full max-w-sm rounded-3xl p-6 text-white border border-white/20 text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-extrabold tracking-wide mb-3">
+        <span>✨</span>
+        <span id="modal-brand">너를 사랑해</span>
+      </div>
+      <h2 id="modal-title" class="text-2xl sm:text-3xl font-black tracking-tight mb-1">🎉 성불 완료!</h2>
+      <p id="modal-sub" class="text-xs sm:text-sm text-pink-100/90 font-semibold mb-5">반짝이는 별이 되어 퇴근했습니다!</p>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-5 text-left">
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3">
+          <div id="lbl-stat-hits" class="text-[11px] text-pink-100/80 font-bold">총 타격 수</div>
+          <div id="stat-hits" class="text-xl font-black mt-0.5">0</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3">
+          <div id="lbl-stat-dmg" class="text-[11px] text-pink-100/80 font-bold">총 데미지</div>
+          <div id="stat-dmg" class="text-xl font-black text-amber-300 mt-0.5">0</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3">
+          <div id="lbl-stat-kcal" class="text-[11px] text-pink-100/80 font-bold">소모 칼로리</div>
+          <div id="stat-kcal" class="text-xl font-black text-emerald-300 mt-0.5">0 kcal</div>
+        </div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3">
+          <div id="lbl-stat-coins" class="text-[11px] text-pink-100/80 font-bold">획득 코인</div>
+          <div id="stat-coins" class="text-xl font-black text-yellow-300 mt-0.5">+0</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="btn-retry" class="w-full py-3 rounded-2xl bg-white text-slate-900 font-black text-sm shadow-lg hover:scale-[1.01] active:scale-[0.98] transition">
+          🔄 다시 하기
+        </button>
+        <button id="btn-copy" class="w-full py-2.5 rounded-2xl bg-white/15 border border-white/25 text-white font-bold text-sm hover:bg-white/25 active:scale-[0.98] transition">
+          📋 결과 복사하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-28 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white px-4 py-2 rounded-full text-xs font-bold opacity-0 transition-opacity duration-200">
+    복사 완료!
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. LOCALIZATION (4 Languages: KO, EN, JA, ZH)
+      //    Clean title ONLY: "너를 사랑해" / "I Love You" / "愛してる" / "我爱你"
+      // ============================================================
+      const TARGET_META = [
+        { id: 'notice',  emoji: '📄', pitch: 0.96, rate: 1.00 },
+        { id: 'roly',    emoji: '🎎', pitch: 1.12, rate: 1.04 },
+        { id: 'jelly',   emoji: '🍮', pitch: 1.24, rate: 1.06 },
+        { id: 'cloud',   emoji: '☁️', pitch: 0.94, rate: 0.98 },
+        { id: 'bear',    emoji: '🧸', pitch: 1.22, rate: 1.05 },
+        { id: 'boy',     emoji: '👦', pitch: 0.92, rate: 1.02 },
+        { id: 'girl',    emoji: '👧', pitch: 1.18, rate: 1.04 },
+        { id: 'tv',      emoji: '📺', pitch: 0.98, rate: 1.06 },
+        { id: 'balloon', emoji: '🎈', pitch: 1.28, rate: 1.08 },
+        { id: 'fridge',  emoji: '🧊', pitch: 0.88, rate: 0.96 },
+        { id: 'pc',      emoji: '💻', pitch: 1.02, rate: 1.06 },
+      ];
+
+      const I18N = {
+        ko: {
+          title: '너를 사랑해',
+          welcomeTitle: '사랑할(파괴) 대상의 이름을 설정하세요',
+          welcomeStart: '시작하기 💖',
+          inputPlaceholder: '예: 해고통지서, 월요일, 야근',
+          langCode: 'ko-KR',
+          hp: 'HP',
+          defaultTarget: '해고통지서',
+          targets: {
+            notice: '해고통지서', roly: '오뚝이', jelly: '말랑 젤리', cloud: '먹구름',
+            bear: '곰돌이인형', boy: '남자인형', girl: '여자인형', tv: '텔레비전',
+            balloon: '풍선', fridge: '냉장고', pc: '컴퓨터',
+          },
+          weapons: { hammer: '뿅망치', slipper: '슬리퍼', keyboard: '키보드' },
+          ultBtn: '🔥 필살기',
+          ultReady: '🔥 발동!',
+          feverBanner: '🔥 거대 뿅망치 피버! 🔥',
+          feverVoice: '필살기 발동!',
+          koBubble: '반짝이는 별이 되어 퇴근합니다!',
+          modalTitle: '🎉 성불 완료!',
+          modalSub: (n) => `${n}이(가) 반짝이는 별이 되어 퇴근했습니다!`,
+          statHits: '총 타격 수', statDmg: '총 데미지', statKcal: '소모 칼로리', statCoins: '획득 코인',
+          retry: '🔄 다시 하기', copy: '📋 결과 복사하기', copied: '복사 완료! ✨',
+          share: (n, h, d, k) => `[너를 사랑해] '${n}'에게 ${h}회 타격으로 ${d} 데미지(${k}kcal)를 남겼습니다!`,
+          stamp: '해고',
+          noticeTitle: '해고 통지서',
+          noticeBody: ['귀하의 노고에', '감사드리며...', '그만 나오세요.'],
+          intros: {
+            notice: '헉! 저는 그냥 종이일 뿐이에요! 찢지 마세요!',
+            roly: '날 쓰러뜨릴 수 있을 것 같아?',
+            jelly: '말랑말랑해서 안 아프지롱!',
+            cloud: '내가 비 좀 뿌려줄까?',
+            bear: '으앙, 내 솜 빠진다구!',
+            boy: '야! 잠깐만, 살살 좀 쳐!',
+            girl: '어머, 내 머리 망가지잖아!',
+            tv: '지지직! 채널 돌리지 마세요!',
+            balloon: '으악, 터질 것 같아!',
+            fridge: '문 좀 닫고 때려요, 냉기 빠져요!',
+            pc: '재부팅 중입니다. 때리지 마세요!',
+          },
+          hits: ['아악!', '잘못했어요!', '살려주세요!', '월급 올려드릴게요!', '아야야!', '간지러워요!', '잠깐만요!'],
+        },
+        en: {
+          title: 'I Love You',
+          welcomeTitle: 'Set the name of your target to love (smash)',
+          welcomeStart: 'Start 💖',
+          inputPlaceholder: 'e.g., Dismissal Notice, Monday',
+          langCode: 'en-US',
+          hp: 'HP',
+          defaultTarget: 'Dismissal Notice',
+          targets: {
+            notice: 'Dismissal Notice', roly: 'Roly-Poly', jelly: 'Jelly', cloud: 'Storm Cloud',
+            bear: 'Teddy Bear', boy: 'Boy Doll', girl: 'Girl Doll', tv: 'TV',
+            balloon: 'Balloon', fridge: 'Fridge', pc: 'Computer',
+          },
+          weapons: { hammer: 'Hammer', slipper: 'Slipper', keyboard: 'Keyboard' },
+          ultBtn: '🔥 ULTIMATE',
+          ultReady: '🔥 GO!',
+          feverBanner: '🔥 GIANT HAMMER FEVER! 🔥',
+          feverVoice: 'Ultimate mode activated!',
+          koBubble: 'Flying off as a twinkling star!',
+          modalTitle: '🎉 All Done!',
+          modalSub: (n) => `${n} floated away as a twinkling star!`,
+          statHits: 'Total Hits', statDmg: 'Total Damage', statKcal: 'Calories', statCoins: 'Coins',
+          retry: '🔄 Play Again', copy: '📋 Copy Result', copied: 'Copied! ✨',
+          share: (n, h, d, k) => `[I Love You] Hit '${n}' ${h} times for ${d} DMG (${k}kcal)!`,
+          stamp: 'FIRED',
+          noticeTitle: 'DISMISSAL NOTICE',
+          noticeBody: ['Thank you for', 'your service...', 'Please leave now.'],
+          intros: {
+            notice: 'Whoa! I am just a piece of paper!',
+            roly: 'Think you can knock me down?',
+            jelly: 'Too squishy to feel a thing!',
+            cloud: 'Want a little rain shower?',
+            bear: 'Careful, my stuffing is coming out!',
+            boy: 'Hey! Take it easy on me!',
+            girl: 'Oh! You are messing up my hair!',
+            tv: 'Static alert! Do not change the channel!',
+            balloon: 'Careful, I might pop!',
+            fridge: 'Close the door, the cold is escaping!',
+            pc: 'Updating! Please do not bonk!',
+          },
+          hits: ['Ouch!', 'I am sorry!', 'Mercy please!', 'Have a raise!', 'Bonk!', 'Wait a second!'],
+        },
+        ja: {
+          title: '愛してる',
+          welcomeTitle: '愛する(破壊する)相手の名前を設定してください',
+          welcomeStart: 'スタート 💖',
+          inputPlaceholder: '例: 解雇通知書、月曜日',
+          langCode: 'ja-JP',
+          hp: 'HP',
+          defaultTarget: '解雇通知書',
+          targets: {
+            notice: '解雇通知書', roly: 'だるま', jelly: 'ぷるぷるゼリー', cloud: 'あまぐも',
+            bear: 'くまのぬいぐるみ', boy: '男の子人形', girl: '女の子人形', tv: 'テレビ',
+            balloon: 'ふうせん', fridge: '冷蔵庫', pc: 'パソコン',
+          },
+          weapons: { hammer: 'ピコハン', slipper: 'スリッパ', keyboard: 'キーボード' },
+          ultBtn: '🔥 必殺技',
+          ultReady: '🔥 発動!',
+          feverBanner: '🔥 巨大ピコハンフィーバー！ 🔥',
+          feverVoice: '必殺技発動！',
+          koBubble: 'お星さまになって退勤します！',
+          modalTitle: '🎉 スッキリ完了！',
+          modalSub: (n) => `${n}はお星さまになって退勤しました！`,
+          statHits: '合計ヒット', statDmg: '合計ダメージ', statKcal: '消費カロリー', statCoins: '獲得コイン',
+          retry: '🔄 もう一度', copy: '📋 結果をコピー', copied: 'コピー完了！ ✨',
+          share: (n, h, d, k) => `【愛してる】「${n}」を${h}回叩いて${d}ダメージ(${k}kcal)！`,
+          stamp: '解雇',
+          noticeTitle: '解雇通知書',
+          noticeBody: ['これまでのご尽力に', '感謝しつつ...', 'お疲れ様でした。'],
+          intros: {
+            notice: 'ひゃっ！私はただの紙ですよ！',
+            roly: '私を倒せるかな？',
+            jelly: 'ぷるぷるだから痛くないもん！',
+            cloud: '雨を降らせちゃおうかな？',
+            bear: '綿が出ちゃうよぉ！',
+            boy: 'おい！ちょっと手加減してよ！',
+            girl: 'もう、髪が乱れるじゃない！',
+            tv: 'ザザッ！チャンネル変えないで！',
+            balloon: '割れちゃうからやめて！',
+            fridge: 'ドア閉めて！冷気が逃げるよ！',
+            pc: '再起動中です！叩かないで！',
+          },
+          hits: ['いたっ！', 'ごめんなさい！', '助けて〜！', 'お給料上げます！', 'ひぇっ！', 'ちょっと待って！'],
+        },
+        zh: {
+          title: '我爱你',
+          welcomeTitle: '请设置你要爱（破坏）的对象名称',
+          welcomeStart: '开始 💖',
+          inputPlaceholder: '例: 解雇通知书、星期一',
+          langCode: 'zh-CN',
+          hp: 'HP',
+          defaultTarget: '解雇通知书',
+          targets: {
+            notice: '解雇通知书', roly: '不倒翁', jelly: '果冻', cloud: '乌云',
+            bear: '泰迪熊', boy: '男孩玩偶', girl: '女孩玩偶', tv: '电视机',
+            balloon: '气球', fridge: '冰箱', pc: '电脑',
+          },
+          weapons: { hammer: '玩具锤', slipper: '拖鞋', keyboard: '键盘' },
+          ultBtn: '🔥 必杀技',
+          ultReady: '🔥 释放!',
+          feverBanner: '🔥 巨型玩具锤狂热！ 🔥',
+          feverVoice: '必杀技发动！',
+          koBubble: '变成闪烁的星星下班啦！',
+          modalTitle: '🎉 解压完成！',
+          modalSub: (n) => `${n}变成闪烁的星星下班啦！`,
+          statHits: '总击打数', statDmg: '总伤害', statKcal: '消耗卡路里', statCoins: '获得金币',
+          retry: '🔄 再来一次', copy: '📋 复制结果', copied: '已复制！ ✨',
+          share: (n, h, d, k) => `【我爱你】对「${n}」击打${h}次，造成${d}伤害(${k}kcal)！`,
+          stamp: '解雇',
+          noticeTitle: '解雇通知书',
+          noticeBody: ['感谢您一直以来的', '辛勤付出...', '请准备离开吧。'],
+          intros: {
+            notice: '啊！我只是一张纸而已！',
+            roly: '以为能打倒我吗？',
+            jelly: '软绵绵的一点都不痛！',
+            cloud: '要不要给你下场雨？',
+            bear: '呜呜，棉花要掉出来了！',
+            boy: '喂！轻点打啊！',
+            girl: '讨厌，头发都乱了！',
+            tv: '滋滋！别换台啊！',
+            balloon: '小心点，我要炸了！',
+            fridge: '关门啊，冷气都跑了！',
+            pc: '正在重启中，别敲我！',
+          },
+          hits: ['哎呀！', '我错了！', '饶命啊！', '给你加薪！', '好痛！', '等一下！'],
+        },
+      };
+
+      // ============================================================
+      // 2. GAME STATE
+      // ============================================================
+      const state = {
+        lang: 'ko',
+        targetId: 'notice',
+        customNameEdited: false,
+        targetName: '해고통지서',
+        weapon: 'hammer',
+        maxHp: 1000,
+        hp: 1000,
+        coins: 0,
+        sessionCoins: 0,
+        hits: 0,
+        totalDmg: 0,
+        combo: 0,
+        comboTimer: 0,
+        rage: 0,
+        isFever: false,
+        feverTimer: 0,
+        isKO: false,
+        sfxMuted: false,
+        voiceMuted: false,
+        hasPlayedIntro: false,
+        hitFlash: 0,
+        hitFaceTimer: 0,
+        // Spring wobble physics
+        rotX: 0, rotZ: 0, velRX: 0, velRZ: 0,
+        squash: 0,
+        swingAnim: 0,
+        shake: 0,
+        koFlyY: 0,
+        koSpin: 0,
+        isPointerDown: false,
+        lastHitMs: 0,
+      };
+
+      // ============================================================
+      // 3. SAFE AUDIO & VOICE ENGINE (Zero-Crash try/catch)
+      // ============================================================
+      let audioCtx = null;
+      let masterGain = null;
+      let masterComp = null;
+      let activeUtterance = null;
+      let lastVoiceMs = 0;
+      let koBgmNodes = [];
+
+      function initAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return false;
+            audioCtx = new Ctx();
+            masterGain = audioCtx.createGain();
+            masterGain.gain.value = 0.85;
+            if (typeof audioCtx.createDynamicsCompressor === 'function') {
+              masterComp = audioCtx.createDynamicsCompressor();
+              masterComp.threshold.value = -14;
+              masterComp.knee.value = 18;
+              masterComp.ratio.value = 8;
+              masterComp.attack.value = 0.004;
+              masterComp.release.value = 0.16;
+              masterGain.connect(masterComp);
+              masterComp.connect(audioCtx.destination);
+            } else {
+              masterGain.connect(audioCtx.destination);
+            }
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function stopKoBgm() {
+        try {
+          koBgmNodes.forEach((n) => {
+            try { n.stop(); } catch (e) {}
+            try { n.disconnect(); } catch (e) {}
+          });
+          koBgmNodes = [];
+        } catch (e) {}
+      }
+
+      function playHitSFX(weapon, isFever) {
+        if (state.sfxMuted) return;
+        try {
+          if (!initAudio()) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(masterGain);
+
+          if (weapon === 'hammer' || isFever) {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(isFever ? 460 : 540, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.12);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.24, now + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          } else if (weapon === 'slipper') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(760, now);
+            osc.frequency.exponentialRampToValueAtTime(125, now + 0.08);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.22, now + 0.008);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
+            osc.start(now);
+            osc.stop(now + 0.11);
+          } else {
+            osc.type = 'square';
+            osc.frequency.setValueAtTime(300 + Math.random() * 140, now);
+            osc.frequency.exponentialRampToValueAtTime(95, now + 0.075);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.10, now + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+            osc.start(now);
+            osc.stop(now + 0.1);
+          }
+        } catch (e) {}
+      }
+
+      function playSpecialSFX() {
+        if (state.sfxMuted) return;
+        try {
+          if (!initAudio()) return;
+          const now = audioCtx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.07;
+            osc.frequency.setValueAtTime(f, t);
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.16, t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(t);
+            osc.stop(t + 0.3);
+          });
+        } catch (e) {}
+      }
+
+      function playEpicKOBGM() {
+        if (state.sfxMuted) return;
+        try {
+          if (!initAudio()) return;
+          stopKoBgm();
+          const now = audioCtx.currentTime;
+          // Warm orchestral chord progression: C -> F -> G -> C
+          const chords = [
+            { t: 0.0,  dur: 0.95, freqs: [130.81, 196.00, 261.63, 329.63, 392.00] },
+            { t: 0.9,  dur: 0.95, freqs: [174.61, 220.00, 261.63, 349.23, 440.00] },
+            { t: 1.8,  dur: 0.95, freqs: [196.00, 246.94, 293.66, 392.00, 493.88] },
+            { t: 2.7,  dur: 1.45, freqs: [130.81, 261.63, 329.63, 392.00, 523.25] },
+          ];
+
+          chords.forEach((ch) => {
+            // Timpani downbeat
+            const timp = audioCtx.createOscillator();
+            const tg = audioCtx.createGain();
+            timp.type = 'sine';
+            timp.frequency.setValueAtTime(ch.freqs[0] * 0.72, now + ch.t);
+            timp.frequency.exponentialRampToValueAtTime(48, now + ch.t + 0.34);
+            tg.gain.setValueAtTime(0.0001, now + ch.t);
+            tg.gain.linearRampToValueAtTime(0.28, now + ch.t + 0.015);
+            tg.gain.exponentialRampToValueAtTime(0.0001, now + ch.t + 0.45);
+            timp.connect(tg);
+            tg.connect(masterGain);
+            timp.start(now + ch.t);
+            timp.stop(now + ch.t + 0.48);
+            koBgmNodes.push(timp, tg);
+
+            // Warm brass/string pad
+            ch.freqs.forEach((f, i) => {
+              const osc = audioCtx.createOscillator();
+              const filter = audioCtx.createBiquadFilter();
+              const g = audioCtx.createGain();
+              osc.type = i === 0 ? 'sawtooth' : 'triangle';
+              osc.frequency.setValueAtTime(f, now + ch.t);
+              filter.type = 'lowpass';
+              filter.frequency.setValueAtTime(i === 0 ? 520 : 1400, now + ch.t);
+              g.gain.setValueAtTime(0.0001, now + ch.t);
+              g.gain.linearRampToValueAtTime(i === 0 ? 0.065 : 0.045, now + ch.t + 0.14);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + ch.t + ch.dur);
+              osc.connect(filter);
+              filter.connect(g);
+              g.connect(masterGain);
+              osc.start(now + ch.t);
+              osc.stop(now + ch.t + ch.dur + 0.05);
+              koBgmNodes.push(osc, filter, g);
+            });
+          });
+
+          // Shimmering bell arpeggio
+          const arp = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+          arp.forEach((f, idx) => {
+            const t = now + 2.7 + idx * 0.09;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.08, t + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+            osc.connect(g);
+            g.connect(masterGain);
+            osc.start(t);
+            osc.stop(t + 1.05);
+            koBgmNodes.push(osc, g);
+          });
+        } catch (e) {}
+      }
+
+      function pickNaturalVoice(langCode) {
+        try {
+          if (!('speechSynthesis' in window)) return null;
+          const voices = window.speechSynthesis.getVoices() || [];
+          if (!voices.length) return null;
+          const prefix = langCode.slice(0, 2).toLowerCase();
+          const candidates = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+          if (!candidates.length) return null;
+          const preferred = ['natural', 'neural', 'enhanced', 'google', 'microsoft', 'siri', 'yuna', 'kyoko', 'haruka'];
+          candidates.sort((a, b) => {
+            const aName = (a.name || '').toLowerCase();
+            const bName = (b.name || '').toLowerCase();
+            const aScore = preferred.some((k) => aName.includes(k)) ? 1 : 0;
+            const bScore = preferred.some((k) => bName.includes(k)) ? 1 : 0;
+            return bScore - aScore;
+          });
+          return candidates[0];
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function cancelVoice() {
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+          activeUtterance = null;
+        } catch (e) {}
+      }
+
+      function speakText(text, force = false) {
+        if (state.voiceMuted || state.isKO || !text) return;
+        const now = performance.now();
+        if (!force && now - lastVoiceMs < 1150) return;
+        lastVoiceMs = now;
+        try {
+          if (!('speechSynthesis' in window)) return;
+          if (force) window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+
+          const meta = TARGET_META.find((m) => m.id === state.targetId) || TARGET_META[0];
+          const t = I18N[state.lang];
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = t.langCode;
+          const voice = pickNaturalVoice(t.langCode);
+          if (voice) utter.voice = voice;
+          utter.pitch = Math.max(0.82, Math.min(1.35, meta.pitch));
+          utter.rate = Math.max(0.9, Math.min(1.12, meta.rate));
+          utter.volume = 0.9;
+          utter.onend = () => { if (activeUtterance === utter) activeUtterance = null; };
+          utter.onerror = () => { if (activeUtterance === utter) activeUtterance = null; };
+          activeUtterance = utter;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      // Preload voices safely
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => {
+            try { window.speechSynthesis.getVoices(); } catch (e) {}
+          };
+        }
+      } catch (e) {}
+
+      // ============================================================
+      // 4. THREE.JS HIGH-RESOLUTION 3D STUDIO SCENE
+      // ============================================================
+      const container = document.getElementById('canvas-container');
+      const scene = new THREE.Scene();
+
+      const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+      function updateCameraFraming() {
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        camera.aspect = aspect;
+        if (aspect < 0.75) {
+          camera.position.set(0, 2.55, 8.2);
+        } else {
+          camera.position.set(0, 2.35, 6.8);
+        }
+        camera.lookAt(0, 1.15, 0);
+        camera.updateProjectionMatrix();
+      }
+      updateCameraFraming();
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      // Procedural Studio Environment Map (IBL) via PMREMGenerator - zero external HDRI fetch
+      try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0xf1f5f9);
+        const softboxMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const warmBoxMat = new THREE.MeshBasicMaterial({ color: 0xffe4b5 });
+        const coolBoxMat = new THREE.MeshBasicMaterial({ color: 0xcffafe });
+        const pinkBoxMat = new THREE.MeshBasicMaterial({ color: 0xfbcfe8 });
+
+        const topPanel = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), softboxMat);
+        topPanel.position.set(0, 7, 0); topPanel.rotation.x = Math.PI / 2;
+        const keyPanel = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), warmBoxMat);
+        keyPanel.position.set(7, 3, 6); keyPanel.lookAt(0, 0, 0);
+        const rimPanel = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), coolBoxMat);
+        rimPanel.position.set(-7, 3, -5); rimPanel.lookAt(0, 0, 0);
+        const fillPanel = new THREE.Mesh(new THREE.PlaneGeometry(8, 5), pinkBoxMat);
+        fillPanel.position.set(6, 2, -6); fillPanel.lookAt(0, 0, 0);
+
+        envScene.add(topPanel, keyPanel, rimPanel, fillPanel);
+        const envRT = pmrem.fromScene(envScene, 0.04);
+        scene.environment = envRT.texture;
+        pmrem.dispose();
+      } catch (e) {}
+
+      // Studio Lighting
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0xfbcfe8, 0.92);
+      const pedestal = new THREE.Mesh(
+        new THREE.CylinderGeometry(2.6, 2.85, 0.28, 64),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.72, metalness: 0.04 })
+      );
+      pedestal.position.y = -0.14;
+      pedestal.receiveShadow = true;
+      scene.add(pedestal);
+
+      const rimRing = new THREE.Mesh(
+        new THREE.TorusGeometry(2.62, 0.035, 16, 96),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.65 })
+      );
+      rimRing.rotation.x = Math.PI / 2;
+      rimRing.position.y = 0.005;
+      scene.add(rimRing);
+
+      // Soft Radial Contact Shadow Decal directly under target
+      const contactShadowCanvas = document.createElement('canvas');
+      contactShadowCanvas.width = 256; contactShadowCanvas.height = 256;
+      const csCtx = contactShadowCanvas.getContext('2d');
+      const csGrad = csCtx.createRadialGradient(128, 128, 10, 128, 128, 120);
+      csGrad.addColorStop(0, 'rgba(15, 23, 42, 0.34)');
+      csGrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.14)');
+      csGrad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+      csCtx.fillStyle = csGrad;
+      csCtx.fillRect(0, 0, 256, 256);
+      const contactShadowTex = new THREE.CanvasTexture(contactShadowCanvas);
+      const contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.8, 2.8),
+        new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false })
+      );
+      contactShadow.rotation.x = -Math.PI / 2;
+      contactShadow.position.y = 0.012;
+      scene.add(contactShadow);
+
+      // Target root & pivot (scaled cleanly to 0.78)
+      const targetRoot = new THREE.Group();
+      scene.add(targetRoot);
+
+      const bodyPivot = new THREE.Group();
+      bodyPivot.scale.setScalar(0.78);
+      targetRoot.add(bodyPivot);
+
+      // Floating 3D Yellow Post-it Nameplate
+      const postitCanvas = document.createElement('canvas');
+      postitCanvas.width = 1024;
+      postitCanvas.height = 300;
+      const postitCtx = postitCanvas.getContext('2d');
+      const postitTex = new THREE.CanvasTexture(postitCanvas);
+      postitTex.colorSpace = THREE.SRGBColorSpace;
+      const postitSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: postitTex, transparent: true }));
+      postitSprite.scale.set(2.15, 0.63, 1);
+      postitSprite.position.set(0, 2.55, 0);
+      targetRoot.add(postitSprite);
+
+      function updatePostitTexture() {
+        const text = (state.targetName || I18N[state.lang].defaultTarget).slice(0, 14);
+        postitCtx.clearRect(0, 0, 1024, 300);
+        // Shadow
+        postitCtx.fillStyle = 'rgba(15, 23, 42, 0.14)';
+        postitCtx.beginPath();
+        postitCtx.roundRect(44, 46, 944, 218, 42);
+        postitCtx.fill();
+        // Paper
+        postitCtx.fillStyle = '#fef08a';
+        postitCtx.strokeStyle = '#0f172a';
+        postitCtx.lineWidth = 14;
+        postitCtx.beginPath();
+        postitCtx.roundRect(36, 34, 944, 218, 42);
+        postitCtx.fill();
+        postitCtx.stroke();
+        // Tape accent
+        postitCtx.fillStyle = 'rgba(255,255,255,0.68)';
+        postitCtx.fillRect(422, 14, 180, 38);
+        // Text
+        postitCtx.fillStyle = '#0f172a';
+        postitCtx.font = '900 104px "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+        postitCtx.textAlign = 'center';
+        postitCtx.textBaseline = 'middle';
+        postitCtx.fillText(text, 508, 148);
+        postitTex.needsUpdate = true;
+      }
+
+      // ============================================================
+      // 5. DYNAMIC HIGH-RES CANVAS TEXTURES (Faces, TV, PC, Notice)
+      // ============================================================
+      function makeCanvasTex(w = 512, h = 512) {
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return { c, ctx, tex };
+      }
+
+      const toyFace = makeCanvasTex(512, 512);
+      const boyFace = makeCanvasTex(512, 512);
+      const girlFace = makeCanvasTex(512, 512);
+      const tvScreen = makeCanvasTex(512, 384);
+      const pcScreen = makeCanvasTex(512, 384);
+      const noticeTexObj = makeCanvasTex(512, 680);
+
+      // Procedural PBR Micro-Detail Bump & Roughness Maps
+      function createPaperBumpTex() {
+        const { c, ctx, tex } = makeCanvasTex(256, 256);
+        ctx.fillStyle = '#808080';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 4200; i++) {
+          const v = 112 + Math.floor(Math.random() * 32);
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 1);
+        }
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(2, 3);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createBrushedMetalBumpTex() {
+        const { ctx, tex } = makeCanvasTex(256, 256);
+        ctx.fillStyle = '#7f7f7f';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y++) {
+          const v = 105 + Math.floor(Math.random() * 46);
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.fillRect(0, y, 256, 1);
+        }
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1, 2);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function createPlushBumpTex() {
+        const { ctx, tex } = makeCanvasTex(256, 256);
+        ctx.fillStyle = '#787878';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 5500; i++) {
+          const v = 90 + Math.floor(Math.random() * 80);
+          ctx.fillStyle = `rgb(${v},${v},${v})`;
+          ctx.beginPath();
+          ctx.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 3);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      const paperBumpTex = createPaperBumpTex();
+      const brushedMetalTex = createBrushedMetalBumpTex();
+      const plushBumpTex = createPlushBumpTex();
+
+      function drawDollFace(target, style, mood) {
+        const { ctx, tex } = target;
+        // Keep canvas transparent so the smooth PBR vinyl head sphere shows through cleanly
+        ctx.clearRect(0, 0, 512, 512);
+
+        const isGirl = style === 'girl';
+        const isToy = style === 'toy';
+        const eyeY = isToy ? 248 : 268; // Slightly below center (~52%) for cute art-toy proportions
+        const eyeOffsetX = isToy ? 92 : 96;
+        const leftX = 256 - eyeOffsetX;
+        const rightX = 256 + eyeOffsetX;
+
+        // Soft radial blush cheeks
+        const drawBlush = (cx, cy, rx, ry, color, alpha) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(1, ry / rx);
+          const grad = ctx.createRadialGradient(0, 0, rx * 0.1, 0, 0, rx);
+          grad.addColorStop(0, color);
+          grad.addColorStop(1, 'rgba(255, 180, 180, 0)');
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(0, 0, rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+
+        if (isGirl) {
+          drawBlush(leftX - 18, eyeY + 56, 46, 26, '#fb7185', 0.45);
+          drawBlush(rightX + 18, eyeY + 56, 46, 26, '#fb7185', 0.45);
+        } else if (style === 'boy') {
+          drawBlush(leftX - 16, eyeY + 54, 42, 24, '#fdba74', 0.36);
+          drawBlush(rightX + 16, eyeY + 54, 42, 24, '#fdba74', 0.36);
+        } else {
+          drawBlush(leftX - 14, eyeY + 54, 42, 24, '#fb7185', 0.38);
+          drawBlush(rightX + 14, eyeY + 54, 42, 24, '#fb7185', 0.38);
+        }
+
+        // Tiny soft curved nose hint / shadow
+        if (!isToy) {
+          ctx.fillStyle = 'rgba(217, 138, 108, 0.55)';
+          ctx.beginPath();
+          ctx.ellipse(256, eyeY + 46, 9, 5.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (mood === 'hit') {
+          // Expressive anime/comic wince eyes (> <)
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 15;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(leftX - 28, eyeY - 20);
+          ctx.lineTo(leftX + 18, eyeY);
+          ctx.lineTo(leftX - 28, eyeY + 20);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(rightX + 28, eyeY - 20);
+          ctx.lineTo(rightX - 18, eyeY);
+          ctx.lineTo(rightX + 28, eyeY + 20);
+          ctx.stroke();
+
+          // Cute surprised 'O' mouth
+          ctx.fillStyle = '#e11d48';
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.ellipse(256, eyeY + 96, 26, 32, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          // Inner tongue highlight
+          ctx.fillStyle = '#fda4af';
+          ctx.beginPath();
+          ctx.ellipse(256, eyeY + 110, 14, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (mood === 'dizzy') {
+          // Spiral dizzy eyes
+          const drawSpiral = (cx, cy) => {
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 8;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            for (let a = 0; a < Math.PI * 4.5; a += 0.25) {
+              const r = a * 2.1;
+              const sx = cx + Math.cos(a) * r;
+              const sy = cy + Math.sin(a) * r;
+              if (a === 0) ctx.moveTo(sx, sy);
+              else ctx.lineTo(sx, sy);
+            }
+            ctx.stroke();
+          };
+          drawSpiral(leftX, eyeY);
+          drawSpiral(rightX, eyeY);
+
+          // Wavy mouth
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(222, eyeY + 94);
+          ctx.quadraticCurveTo(239, eyeY + 78, 256, eyeY + 94);
+          ctx.quadraticCurveTo(273, eyeY + 110, 290, eyeY + 94);
+          ctx.stroke();
+        } else {
+          // Normal cute art-toy expression
+          // Soft eyebrows well above the eyes
+          ctx.strokeStyle = isGirl ? '#5c3a21' : '#334155';
+          ctx.lineWidth = isGirl ? 8 : 11;
+          ctx.lineCap = 'round';
+
+          if (isGirl) {
+            ctx.beginPath();
+            ctx.moveTo(leftX - 24, eyeY - 58);
+            ctx.quadraticCurveTo(leftX, eyeY - 70, leftX + 24, eyeY - 60);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(rightX - 24, eyeY - 60);
+            ctx.quadraticCurveTo(rightX, eyeY - 70, rightX + 24, eyeY - 58);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(leftX - 26, eyeY - 54);
+            ctx.quadraticCurveTo(leftX, eyeY - 62, leftX + 26, eyeY - 56);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(rightX - 26, eyeY - 56);
+            ctx.quadraticCurveTo(rightX, eyeY - 62, rightX + 26, eyeY - 54);
+            ctx.stroke();
+          }
+
+          // Glossy rounded eyes with soft iris gradient & specular catchlights
+          const rx = isGirl ? 29 : 25;
+          const ry = isGirl ? 34 : 28;
+          [leftX, rightX].forEach((ex, idx) => {
+            const irisGrad = ctx.createLinearGradient(ex, eyeY - ry, ex, eyeY + ry);
+            irisGrad.addColorStop(0, '#0f172a');
+            irisGrad.addColorStop(0.65, isGirl ? '#3b241e' : '#1e293b');
+            irisGrad.addColorStop(1, isGirl ? '#7c4a3a' : '#475569');
+
+            ctx.fillStyle = irisGrad;
+            ctx.beginPath();
+            ctx.ellipse(ex, eyeY, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Subtle lower eye glow
+            ctx.fillStyle = isGirl ? 'rgba(255, 224, 210, 0.35)' : 'rgba(226, 232, 240, 0.28)';
+            ctx.beginPath();
+            ctx.ellipse(ex, eyeY + ry * 0.45, rx * 0.52, ry * 0.24, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crisp specular catchlights
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(ex - rx * 0.32, eyeY - ry * 0.34, isGirl ? 9.5 : 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(ex + rx * 0.3, eyeY + ry * 0.26, isGirl ? 4.5 : 3.8, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Delicate curved upper eyelashes for Girl Doll
+            if (isGirl) {
+              ctx.strokeStyle = '#1e293b';
+              ctx.lineWidth = 6.5;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.arc(ex, eyeY - 1, rx + 1, Math.PI * 1.12, Math.PI * 1.88);
+              ctx.stroke();
+
+              const dir = idx === 0 ? -1 : 1;
+              ctx.beginPath();
+              ctx.moveTo(ex + dir * (rx - 2), eyeY - 14);
+              ctx.lineTo(ex + dir * (rx + 12), eyeY - 22);
+              ctx.stroke();
+            }
+          });
+
+          // Mouth
+          ctx.strokeStyle = isGirl ? '#e11d48' : '#334155';
+          ctx.lineWidth = isGirl ? 9 : 10;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          if (isGirl) {
+            ctx.arc(256, eyeY + 72, 26, 0.18 * Math.PI, 0.82 * Math.PI);
+          } else {
+            ctx.arc(256, eyeY + 68, 30, 0.15 * Math.PI, 0.82 * Math.PI);
+          }
+          ctx.stroke();
+        }
+        tex.needsUpdate = true;
+      }
+
+      function drawTVScreen(hpRatio) {
+        const { ctx, tex } = tvScreen;
+        ctx.fillStyle = hpRatio < 0.65 ? '#1e293b' : '#38bdf8';
+        ctx.fillRect(0, 0, 512, 384);
+        if (hpRatio < 0.75) {
+          // Static bars
+          for (let i = 0; i < 90; i++) {
+            const shade = Math.floor(Math.random() * 255);
+            ctx.fillStyle = `rgba(${shade},${shade},${shade},0.35)`;
+            ctx.fillRect(Math.random() * 512, Math.random() * 384, 38, 12);
+          }
+        } else {
+          // Cute color bars
+          const cols = ['#f43f5e', '#f59e0b', '#facc15', '#22c55e', '#38bdf8', '#a855f7'];
+          cols.forEach((col, i) => {
+            ctx.fillStyle = col;
+            ctx.fillRect(i * (512 / cols.length), 0, 512 / cols.length + 1, 384);
+          });
+        }
+        if (hpRatio < 0.5) {
+          // Crack lines
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(256, 192); ctx.lineTo(140, 80);
+          ctx.moveTo(256, 192); ctx.lineTo(390, 120);
+          ctx.moveTo(256, 192); ctx.lineTo(290, 340);
+          ctx.moveTo(256, 192); ctx.lineTo(110, 290);
+          ctx.stroke();
+        }
+        tex.needsUpdate = true;
+      }
+
+      function drawPCScreen(hpRatio) {
+        const { ctx, tex } = pcScreen;
+        if (hpRatio < 0.65) {
+          // Blue screen of death
+          ctx.fillStyle = '#1d4ed8';
+          ctx.fillRect(0, 0, 512, 384);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 76px monospace';
+          ctx.fillText(':(', 48, 120);
+          ctx.font = 'bold 28px monospace';
+          ctx.fillText('STRESS_OVERFLOW', 48, 190);
+          ctx.fillText(`ERR: ${Math.round((1 - hpRatio) * 999)}`, 48, 240);
+        } else {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, 512, 384);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(28, 36, 180, 26);
+          ctx.fillStyle = '#a78bfa';
+          ctx.fillRect(28, 86, 320, 22);
+          ctx.fillStyle = '#34d399';
+          ctx.fillRect(28, 130, 250, 22);
+          ctx.fillStyle = '#fb7185';
+          ctx.fillRect(28, 174, 380, 22);
+        }
+        tex.needsUpdate = true;
+      }
+
+      function drawNoticeTexture() {
+        const { ctx, tex } = noticeTexObj;
+        const t = I18N[state.lang];
+        ctx.fillStyle = '#fffef5';
+        ctx.fillRect(0, 0, 512, 680);
+        // Subtle fold crease shading
+        const foldGrad = ctx.createLinearGradient(0, 220, 0, 245);
+        foldGrad.addColorStop(0, 'rgba(15,23,42,0)');
+        foldGrad.addColorStop(0.5, 'rgba(15,23,42,0.06)');
+        foldGrad.addColorStop(1, 'rgba(255,255,255,0.22)');
+        ctx.fillStyle = foldGrad;
+        ctx.fillRect(0, 220, 512, 26);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(18, 18, 476, 644);
+        // Header bar
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(54, 62, 404, 10);
+        ctx.font = '900 48px "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(t.noticeTitle, 256, 146);
+        ctx.fillRect(54, 182, 404, 4);
+        // Body lines
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 32px "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+        t.noticeBody.forEach((line, idx) => {
+          ctx.fillText(line, 256, 270 + idx * 54);
+        });
+        // Signature line
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(96, 540); ctx.lineTo(416, 540); ctx.stroke();
+        // Big Red Textured Rubber Stamp
+        ctx.save();
+        ctx.translate(340, 470);
+        ctx.rotate(-0.22);
+        ctx.strokeStyle = 'rgba(225, 29, 72, 0.88)';
+        ctx.lineWidth = 12;
+        ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.88)';
+        ctx.font = '900 46px "Inter", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", sans-serif';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(t.stamp, 0, 4);
+        // Subtle ink wear speckles
+        ctx.fillStyle = 'rgba(255, 254, 245, 0.45)';
+        for (let i = 0; i < 65; i++) {
+          ctx.fillRect((Math.random() - 0.5) * 140, (Math.random() - 0.5) * 140, 3, 2);
+        }
+        ctx.restore();
+        tex.needsUpdate = true;
+      }
+
+      // Initialize dynamic textures
+      drawDollFace(toyFace, 'toy', 'normal');
+      drawDollFace(boyFace, 'boy', 'normal');
+      drawDollFace(girlFace, 'girl', 'normal');
+      drawTVScreen(1);
+      drawPCScreen(1);
+      drawNoticeTexture();
+
+      // ============================================================
+      // 6. PROGRESSIVE 3D DAMAGE (Bandages & Dizzy Stars)
+      // ============================================================
+      const bandages = [];
+      function addBandage(x, y, z, rx, ry, rz) {
+        const g = new THREE.Group();
+        const pad = new THREE.Mesh(
+          new THREE.BoxGeometry(0.56, 0.2, 0.07),
+          new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.7 })
+        );
+        const mid = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.19, 0.08),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.8 })
+        );
+        g.add(pad, mid);
+        g.position.set(x, y, z);
+        g.rotation.set(rx, ry, rz);
+        g.visible = false;
+        bodyPivot.add(g);
+        bandages.push(g);
+      }
+      addBandage(-0.48, 1.5, 0.85, 0, -0.35, 0.35);
+      addBandage(0.52, 1.15, 0.85, 0, 0.4, -0.4);
+      addBandage(0.0, 2.05, 0.65, -0.35, 0, 0.12);
+
+      const dizzyStars = new THREE.Group();
+      dizzyStars.position.y = 2.1;
+      dizzyStars.visible = false;
+      targetRoot.add(dizzyStars);
+      for (let i = 0; i < 4; i++) {
+        const s = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.13, 0),
+          new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 0.5 })
+        );
+        const a = (i / 4) * Math.PI * 2;
+        s.position.set(Math.cos(a) * 0.85, 0, Math.sin(a) * 0.85);
+        dizzyStars.add(s);
+      }
+
+      // ============================================================
+      // 7. 11 SWITCHABLE 3D ART-TOY TARGETS
+      // ============================================================
+      let currentTargetMesh = null;
+
+      function buildTargetModel(id) {
+        if (currentTargetMesh) bodyPivot.remove(currentTargetMesh);
+        const g = new THREE.Group();
+        const toyFaceMat = new THREE.MeshBasicMaterial({ map: toyFace.tex, transparent: true });
+
+        if (id === 'notice') {
+          const paper = new THREE.Mesh(
+            new THREE.BoxGeometry(1.72, 2.32, 0.08),
+            [
+              new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.9 }),
+              new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.9 }),
+              new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.9 }),
+              new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.9 }),
+              new THREE.MeshStandardMaterial({ map: noticeTexObj.tex, bumpMap: paperBumpTex, bumpScale: 0.015, roughness: 0.88 }),
+              new THREE.MeshStandardMaterial({ color: 0xfefce8, bumpMap: paperBumpTex, bumpScale: 0.015, roughness: 0.9 }),
+            ]
+          );
+          paper.position.y = 1.38;
+          paper.castShadow = true;
+          g.add(paper);
+        } else if (id === 'roly') {
+          const body = new THREE.Mesh(
+            new THREE.SphereGeometry(1.05, 56, 56),
+            new THREE.MeshPhysicalMaterial({
+              color: 0xfb7185,
+              roughness: 0.14,
+              metalness: 0.04,
+              clearcoat: 1.0,
+              clearcoatRoughness: 0.06,
+            })
+          );
+          body.scale.set(1, 1.15, 1);
+          body.position.y = 1.18;
+          body.castShadow = true;
+          const face = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25), toyFaceMat);
+          face.position.set(0, 1.35, 1.04);
+          g.add(body, face);
+        } else if (id === 'jelly') {
+          const body = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.76, 1.05, 1.45, 56),
+            new THREE.MeshPhysicalMaterial({
+              color: 0xfde047,
+              roughness: 0.08,
+              transmission: 0.45,
+              thickness: 1.2,
+              ior: 1.38,
+              clearcoat: 1.0,
+              clearcoatRoughness: 0.05,
+              transparent: true,
+              opacity: 0.96,
+            })
+          );
+          body.position.y = 0.78;
+          body.castShadow = true;
+          const cap = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.78, 0.86, 0.26, 56),
+            new THREE.MeshPhysicalMaterial({ color: 0x78350f, roughness: 0.1, clearcoat: 1.0, clearcoatRoughness: 0.06 })
+          );
+          cap.position.y = 1.48;
+          const face = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1), toyFaceMat);
+          face.position.set(0, 0.88, 0.98);
+          g.add(body, cap, face);
+        } else if (id === 'cloud') {
+          const mat = new THREE.MeshPhysicalMaterial({ color: 0xcbd5e1, roughness: 0.92, sheen: 0.65, sheenColor: new THREE.Color(0xf8fafc) });
+          [[0, 1.28, 0, 0.84], [-0.68, 1.12, 0, 0.6], [0.68, 1.12, 0, 0.6], [-0.36, 1.66, 0, 0.56], [0.36, 1.64, 0, 0.54]].forEach(([x, y, z, r]) => {
+            const s = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 40), mat);
+            s.position.set(x, y, z);
+            s.castShadow = true;
+            g.add(s);
+          });
+          const face = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), toyFaceMat);
+          face.position.set(0, 1.28, 0.86);
+          g.add(face);
+        } else if (id === 'bear') {
+          const fur = new THREE.MeshPhysicalMaterial({ color: 0xb45309, bumpMap: plushBumpTex, bumpScale: 0.03, roughness: 0.92, sheen: 0.75, sheenColor: new THREE.Color(0xfde68a) });
+          const lightFur = new THREE.MeshPhysicalMaterial({ color: 0xfde68a, bumpMap: plushBumpTex, bumpScale: 0.025, roughness: 0.9, sheen: 0.6 });
+          const belly = new THREE.Mesh(new THREE.SphereGeometry(0.78, 44, 44), fur);
+          belly.scale.set(1, 1.1, 0.88); belly.position.y = 0.86; belly.castShadow = true;
+          const patch = new THREE.Mesh(new THREE.SphereGeometry(0.46, 36, 36), lightFur);
+          patch.scale.set(1, 1.05, 0.4); patch.position.set(0, 0.84, 0.56);
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.66, 44, 44), fur);
+          head.position.y = 1.9; head.castShadow = true;
+          const earL = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 28), fur);
+          earL.position.set(-0.48, 2.42, 0);
+          const earR = earL.clone(); earR.position.x = 0.48;
+          const face = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.88), toyFaceMat);
+          face.position.set(0, 1.9, 0.65);
+          g.add(belly, patch, head, earL, earR, face);
+        } else if (id === 'boy') {
+          const shirt = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.45, 0.58, 1.15, 40),
+            new THREE.MeshPhysicalMaterial({ color: 0x3b82f6, roughness: 0.78, sheen: 0.5, bumpMap: plushBumpTex, bumpScale: 0.01 })
+          );
+          shirt.position.y = 0.72;
+          shirt.castShadow = true;
+
+          const headRadius = 0.62;
+          const headY = 1.78;
+          const skinMat = new THREE.MeshPhysicalMaterial({
+            color: 0xffdfc8,
+            roughness: 0.55,
+            clearcoat: 0.15,
+            clearcoatRoughness: 0.45,
+            sheen: 0.2,
+            sheenColor: new THREE.Color(0xffe4d6),
+          });
+          const head = new THREE.Mesh(new THREE.SphereGeometry(headRadius, 56, 56), skinMat);
+          head.position.y = headY;
+          head.castShadow = true;
+
+          // Hair raised slightly so bangs frame the forehead cleanly above eyebrows
+          const hair = new THREE.Mesh(
+            new THREE.SphereGeometry(headRadius + 0.04, 48, 48, 0, Math.PI * 2, 0, Math.PI * 0.48),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.55 })
+          );
+          hair.position.y = headY + 0.09;
+          hair.rotation.x = -0.28;
+
+          // Curved spherical face decal hugging the head seamlessly
+          const facePatch = new THREE.Mesh(
+            new THREE.SphereGeometry(headRadius + 0.012, 48, 48, Math.PI * 0.22, Math.PI * 0.56, Math.PI * 0.28, Math.PI * 0.48),
+            new THREE.MeshBasicMaterial({
+              map: boyFace.tex,
+              transparent: true,
+              depthWrite: false,
+              polygonOffset: true,
+              polygonOffsetFactor: -1,
+            })
+          );
+          facePatch.position.y = headY;
+          facePatch.rotation.y = Math.PI * 0.5 - Math.PI * 0.5;
+          g.add(shirt, head, hair, facePatch);
+        } else if (id === 'girl') {
+          const dress = new THREE.Mesh(
+            new THREE.ConeGeometry(0.76, 1.35, 44),
+            new THREE.MeshPhysicalMaterial({ color: 0xec4899, roughness: 0.75, sheen: 0.6, bumpMap: plushBumpTex, bumpScale: 0.01 })
+          );
+          dress.position.y = 0.72;
+          dress.castShadow = true;
+
+          const headRadius = 0.62;
+          const headY = 1.8;
+          const skinMat = new THREE.MeshPhysicalMaterial({
+            color: 0xffdfc8,
+            roughness: 0.55,
+            clearcoat: 0.15,
+            clearcoatRoughness: 0.45,
+            sheen: 0.2,
+            sheenColor: new THREE.Color(0xffe4d6),
+          });
+          const head = new THREE.Mesh(new THREE.SphereGeometry(headRadius, 56, 56), skinMat);
+          head.position.y = headY;
+          head.castShadow = true;
+
+          const hairMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.52 });
+          // Hair raised slightly so bangs frame the forehead cleanly above eyebrows
+          const hair = new THREE.Mesh(
+            new THREE.SphereGeometry(headRadius + 0.04, 48, 48, 0, Math.PI * 2, 0, Math.PI * 0.48),
+            hairMat
+          );
+          hair.position.y = headY + 0.1;
+          hair.rotation.x = -0.26;
+          const bunL = new THREE.Mesh(new THREE.SphereGeometry(0.26, 32, 32), hairMat);
+          bunL.position.set(-0.62, headY + 0.22, -0.08);
+          const bunR = bunL.clone();
+          bunR.position.x = 0.62;
+
+          // Curved spherical face decal hugging the head seamlessly
+          const facePatch = new THREE.Mesh(
+            new THREE.SphereGeometry(headRadius + 0.012, 48, 48, Math.PI * 0.22, Math.PI * 0.56, Math.PI * 0.28, Math.PI * 0.48),
+            new THREE.MeshBasicMaterial({
+              map: girlFace.tex,
+              transparent: true,
+              depthWrite: false,
+              polygonOffset: true,
+              polygonOffsetFactor: -1,
+            })
+          );
+          facePatch.position.y = headY;
+          g.add(dress, head, hair, bunL, bunR, facePatch);
+        } else if (id === 'tv') {
+          const box = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.5, 1.15), new THREE.MeshStandardMaterial({ color: 0x475569, bumpMap: brushedMetalTex, bumpScale: 0.01, roughness: 0.36, metalness: 0.45 }));
+          box.position.y = 1.15; box.castShadow = true;
+          const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 1.18), new THREE.MeshBasicMaterial({ map: tvScreen.tex }));
+          screen.position.set(0, 1.16, 0.582);
+          const crtGlass = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.68, 1.2),
+            new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.14, roughness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.04 })
+          );
+          crtGlass.position.set(0, 1.16, 0.592);
+          const ant1 = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.8), new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.22 }));
+          ant1.position.set(-0.32, 2.2, 0); ant1.rotation.z = 0.45;
+          const ant2 = ant1.clone(); ant2.position.x = 0.32; ant2.rotation.z = -0.45;
+          g.add(box, screen, crtGlass, ant1, ant2);
+        } else if (id === 'balloon') {
+          const bal = new THREE.Mesh(
+            new THREE.SphereGeometry(0.95, 56, 56),
+            new THREE.MeshPhysicalMaterial({ color: 0xf43f5e, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.06, sheen: 0.4 })
+          );
+          bal.scale.set(0.95, 1.14, 0.95); bal.position.y = 1.65; bal.castShadow = true;
+          const knot = new THREE.Mesh(
+            new THREE.ConeGeometry(0.11, 0.14, 24),
+            new THREE.MeshPhysicalMaterial({ color: 0xe11d48, roughness: 0.2, clearcoat: 0.8 })
+          );
+          knot.position.y = 0.56;
+          const string = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.56), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 }));
+          string.position.y = 0.28;
+          const face = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.05), toyFaceMat);
+          face.position.set(0, 1.68, 0.9);
+          g.add(bal, knot, string, face);
+        } else if (id === 'fridge') {
+          const body = new THREE.Mesh(new THREE.BoxGeometry(1.48, 2.38, 1.2), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, bumpMap: brushedMetalTex, bumpScale: 0.012, roughness: 0.24, metalness: 0.55 }));
+          body.position.y = 1.22; body.castShadow = true;
+          const divider = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.04, 1.22), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.25 }));
+          divider.position.y = 1.62;
+          const h1 = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.45, 0.12), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.88, roughness: 0.18 }));
+          h1.position.set(-0.54, 1.98, 0.64);
+          const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.65, 0.12), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.88, roughness: 0.18 }));
+          h2.position.set(-0.54, 1.08, 0.64);
+          g.add(body, divider, h1, h2);
+        } else if (id === 'pc') {
+          const monitor = new THREE.Mesh(new THREE.BoxGeometry(1.98, 1.38, 0.18), new THREE.MeshStandardMaterial({ color: 0x1e293b, bumpMap: brushedMetalTex, bumpScale: 0.008, roughness: 0.3, metalness: 0.65 }));
+          monitor.position.y = 1.48; monitor.castShadow = true;
+          const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.2), new THREE.MeshBasicMaterial({ map: pcScreen.tex }));
+          screen.position.set(0, 1.48, 0.095);
+          const pcGlass = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.82, 1.22),
+            new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, roughness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.04 })
+          );
+          pcGlass.position.set(0, 1.48, 0.102);
+          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.72), new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8, roughness: 0.24 }));
+          stand.position.y = 0.44;
+          const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.09, 0.56), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.75, roughness: 0.28 }));
+          base.position.y = 0.08;
+          g.add(monitor, screen, pcGlass, stand, base);
+        }
+
+        currentTargetMesh = g;
+        bodyPivot.add(g);
+      }
+
+      // ============================================================
+      // 8. 3 SWINGING 3D WEAPONS
+      // ============================================================
+      const weaponPivot = new THREE.Group();
+      weaponPivot.position.set(1.5, 1.35, 1.05);
+      scene.add(weaponPivot);
+      let weaponMesh = null;
+
+      function buildWeapon(w) {
+        if (weaponMesh) weaponPivot.remove(weaponMesh);
+        const g = new THREE.Group();
+        if (w === 'hammer') {
+          const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 1.35, 20), new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35 }));
+          handle.position.y = 0.55;
+          const head = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.92, 24), new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.25 }));
+          head.rotation.z = Math.PI / 2;
+          head.position.y = 1.22;
+          g.add(handle, head);
+        } else if (w === 'slipper') {
+          const sole = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.13, 1.18), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.5 }));
+          sole.position.y = 0.95;
+          const strap = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 0.44), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.45 }));
+          strap.position.set(0, 1.06, 0.1);
+          g.add(sole, strap);
+        } else {
+          const kb = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.11, 0.52), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }));
+          kb.position.y = 1.05;
+          g.add(kb);
+        }
+        weaponMesh = g;
+        weaponPivot.add(g);
+      }
+
+      // 3D Burst Particles
+      const particles = [];
+      function spawnBurst(count, colors) {
+        for (let i = 0; i < count; i++) {
+          const mesh = new THREE.Mesh(
+            new THREE.OctahedronGeometry(0.08 + Math.random() * 0.07, 0),
+            new THREE.MeshStandardMaterial({ color: colors[i % colors.length], roughness: 0.3 })
+          );
+          mesh.position.set((Math.random() - 0.5) * 0.65, 1.15 + Math.random() * 0.55, 0.65);
+          mesh.userData = {
+            vx: (Math.random() - 0.5) * 6.2,
+            vy: 2.6 + Math.random() * 4.8,
+            vz: (Math.random() - 0.2) * 5.0,
+            life: 0.68 + Math.random() * 0.45,
+          };
+          scene.add(mesh);
+          particles.push(mesh);
+        }
+      }
+
+      // ============================================================
+      // 9. DOM REFERENCES & UI HELPERS
+      // ============================================================
+      const fxLayer = document.getElementById('fx-layer');
+      const welcomeOverlay = document.getElementById('welcome-overlay');
+      const welcomeBrand = document.getElementById('welcome-brand');
+      const welcomeTitle = document.getElementById('welcome-title');
+      const welcomeInput = document.getElementById('welcome-input');
+      const welcomeStartBtn = document.getElementById('welcome-start-btn');
+      const targetInput = document.getElementById('target-input');
+      const targetSelector = document.getElementById('target-selector');
+      const hpFill = document.getElementById('hp-fill');
+      const hpText = document.getElementById('hp-text');
+      const coinVal = document.getElementById('coin-val');
+      const rageFill = document.getElementById('rage-fill');
+      const rageText = document.getElementById('rage-text');
+      const ultBtn = document.getElementById('ult-btn');
+      const comboBox = document.getElementById('combo-box');
+      const comboNum = document.getElementById('combo-num');
+      const feverCutin = document.getElementById('fever-cutin');
+      const feverBanner = document.getElementById('fever-banner');
+      const koModal = document.getElementById('ko-modal');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.style.opacity = '1';
+        setTimeout(() => { toastEl.style.opacity = '0'; }, 1600);
+      }
+
+      function renderTargetSelector() {
+        const t = I18N[state.lang];
+        targetSelector.innerHTML = '';
+        TARGET_META.forEach((meta) => {
+          const btn = document.createElement('button');
+          btn.className = `target-pill glass-pill px-3 py-1.5 rounded-2xl text-xs font-extrabold whitespace-nowrap flex items-center gap-1.5 transition shrink-0 ${meta.id === state.targetId ? 'active' : 'text-slate-800'}`;
+          btn.innerHTML = `<span>${meta.emoji}</span><span>${t.targets[meta.id]}</span>`;
+          btn.addEventListener('click', () => {
+            selectTarget(meta.id, true);
+          });
+          targetSelector.appendChild(btn);
+        });
+      }
+
+      function selectTarget(id, speakIntro = false) {
+        state.targetId = id;
+        const t = I18N[state.lang];
+        if (!state.customNameEdited) {
+          state.targetName = t.targets[id];
+        }
+        buildTargetModel(id);
+        updatePostitTexture();
+        renderTargetSelector();
+        if (speakIntro && !state.isKO) {
+          speakText(t.intros[id], true);
+        }
+      }
+
+      function updateHUD() {
+        const t = I18N[state.lang];
+        const pct = Math.max(0, state.hp / state.maxHp);
+        hpFill.style.width = `${pct * 100}%`;
+        hpText.textContent = `${Math.max(0, Math.ceil(state.hp))} / ${state.maxHp}`;
+        coinVal.textContent = state.coins.toLocaleString();
+
+        rageFill.style.width = `${Math.min(100, state.rage)}%`;
+        rageText.textContent = `${Math.floor(state.rage)}%`;
+
+        if (state.isFever) {
+          ultBtn.disabled = true;
+          ultBtn.classList.remove('ult-ready');
+          ultBtn.textContent = '🔥 FEVER';
+        } else if (state.rage >= 100) {
+          ultBtn.disabled = false;
+          ultBtn.classList.add('ult-ready');
+          ultBtn.textContent = t.ultReady;
+        } else {
+          ultBtn.disabled = true;
+          ultBtn.classList.remove('ult-ready');
+          ultBtn.textContent = t.ultBtn;
+        }
+
+        // Progressive damage visuals
+        bandages[0].visible = pct < 0.75;
+        bandages[1].visible = pct < 0.5;
+        bandages[2].visible = pct < 0.25;
+        dizzyStars.visible = pct < 0.5 && !state.isKO;
+        drawTVScreen(pct);
+        drawPCScreen(pct);
+      }
+
+      function applyLanguage(newLang) {
+        state.lang = newLang;
+        const t = I18N[newLang];
+        document.title = t.title;
+        document.getElementById('brand-title').textContent = t.title;
+        document.getElementById('modal-brand').textContent = t.title;
+        if (welcomeBrand) welcomeBrand.textContent = t.title;
+        if (welcomeTitle) welcomeTitle.textContent = t.welcomeTitle;
+        if (welcomeStartBtn) welcomeStartBtn.textContent = t.welcomeStart;
+        if (welcomeInput) welcomeInput.placeholder = t.inputPlaceholder;
+        if (targetInput) targetInput.placeholder = t.inputPlaceholder;
+        document.getElementById('lbl-hp').textContent = t.hp;
+        document.getElementById('wpn-hammer').textContent = t.weapons.hammer;
+        document.getElementById('wpn-slipper').textContent = t.weapons.slipper;
+        document.getElementById('wpn-keyboard').textContent = t.weapons.keyboard;
+        document.getElementById('fever-text').textContent = t.feverBanner;
+        document.getElementById('modal-title').textContent = t.modalTitle;
+        document.getElementById('lbl-stat-hits').textContent = t.statHits;
+        document.getElementById('lbl-stat-dmg').textContent = t.statDmg;
+        document.getElementById('lbl-stat-kcal').textContent = t.statKcal;
+        document.getElementById('lbl-stat-coins').textContent = t.statCoins;
+        document.getElementById('btn-retry').textContent = t.retry;
+        document.getElementById('btn-copy').textContent = t.copy;
+
+        if (!state.customNameEdited) {
+          state.targetName = t.targets[state.targetId];
+        }
+        drawNoticeTexture();
+        updatePostitTexture();
+        renderTargetSelector();
+        updateHUD();
+
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          const active = b.dataset.lang === newLang;
+          b.classList.toggle('bg-slate-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-slate-600', !active);
+        });
+      }
+
+      function spawnSpeechBubble(text) {
+        const el = document.createElement('div');
+        el.className = 'speech-bubble glass-pill rounded-2xl px-3.5 py-1.5 text-xs sm:text-sm font-black text-slate-900';
+        const ox = (Math.random() - 0.5) * Math.min(200, window.innerWidth * 0.45);
+        el.style.left = `calc(50% + ${ox}px)`;
+        el.style.top = `${Math.max(150, window.innerHeight * 0.31)}px`;
+        el.textContent = text;
+        fxLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1250);
+      }
+
+      function spawnDamageNumber(x, y, dmg, isCrit) {
+        const el = document.createElement('div');
+        el.className = 'damage-num';
+        el.textContent = isCrit ? `💥${dmg}!` : `-${dmg}`;
+        el.style.color = isCrit ? '#e11d48' : state.isFever ? '#ea580c' : '#0f172a';
+        el.style.fontSize = isCrit ? '28px' : '22px';
+        el.style.left = `${x + (Math.random() - 0.5) * 44}px`;
+        el.style.top = `${y - 16}px`;
+        fxLayer.appendChild(el);
+        setTimeout(() => el.remove(), 740);
+      }
+
+      // ============================================================
+      // 10. HIT, FEVER MODE, KO & RETRY
+      // ============================================================
+      function triggerHit(clientX, clientY, isAutoFever = false) {
+        if (state.isKO) return;
+        const now = performance.now();
+        if (!isAutoFever && now - state.lastHitMs < 60) return;
+        state.lastHitMs = now;
+
+        initAudio();
+        const t = I18N[state.lang];
+
+        // First-click greeting for default target (해고통지서)
+        if (!state.hasPlayedIntro && !isAutoFever) {
+          state.hasPlayedIntro = true;
+          speakText(t.intros[state.targetId], true);
+        }
+
+        const baseDmg = state.isFever ? 42 : state.weapon === 'keyboard' ? 32 : state.weapon === 'hammer' ? 22 : 16;
+        const isCrit = Math.random() < 0.14;
+        const dmg = Math.round(baseDmg * (isCrit ? 1.45 : 1) * (0.9 + Math.random() * 0.2));
+
+        state.hp = Math.max(0, state.hp - dmg);
+        state.hits += 1;
+        state.totalDmg += dmg;
+        const earned = state.isFever ? 4 : isCrit ? 3 : 1;
+        state.coins += earned;
+        state.sessionCoins += earned;
+        state.combo += 1;
+        state.comboTimer = 1.6;
+        if (!state.isFever) state.rage = Math.min(100, state.rage + 6.5);
+
+        playHitSFX(state.weapon, state.isFever);
+
+        // Physics impulse
+        state.velRX -= 7.2 + Math.random() * 3.0;
+        state.velRZ += (Math.random() - 0.5) * 14;
+        state.squash = 0.26;
+        state.swingAnim = 1.0;
+        state.shake = state.isFever ? 0.12 : 0.065;
+        state.hitFaceTimer = 0.28;
+
+        drawDollFace(toyFace, 'toy', 'hit');
+        drawDollFace(boyFace, 'boy', 'hit');
+        drawDollFace(girlFace, 'girl', 'hit');
+
+        const colors = state.weapon === 'hammer'
+          ? [0xfacc15, 0xf43f5e, 0xffffff]
+          : state.weapon === 'slipper'
+            ? [0x38bdf8, 0xbae6fd, 0xffffff]
+            : [0x94a3b8, 0xe2e8f0, 0x818cf8];
+        spawnBurst(state.isFever ? 9 : 6, colors);
+
+        const px = clientX || window.innerWidth / 2;
+        const py = clientY || window.innerHeight / 2;
+        spawnDamageNumber(px, py, dmg, isCrit);
+
+        // Combo UI
+        comboNum.textContent = state.combo;
+        comboBox.style.opacity = '1';
+        comboBox.classList.remove('combo-pop');
+        void comboBox.offsetWidth;
+        comboBox.classList.add('combo-pop');
+
+        // Occasional reaction bubble & voice
+        if (!isAutoFever && Math.random() < 0.34) {
+          const line = t.hits[Math.floor(Math.random() * t.hits.length)];
+          spawnSpeechBubble(line);
+          if (state.hits > 1) speakText(line, false);
+        }
+
+        updateHUD();
+        if (state.hp <= 0) handleKO();
+      }
+
+      let feverInterval = null;
+      function activateFever() {
+        if (state.rage < 100 || state.isFever || state.isKO) return;
+        state.rage = 0;
+        state.isFever = true;
+        state.feverTimer = 4.0;
+        document.body.classList.add('fever-mode');
+        weaponPivot.scale.setScalar(2.05);
+        playSpecialSFX();
+        // Smooth single Fever intro voice (never cancelled by auto-bonks)
+        speakText(I18N[state.lang].feverVoice, true);
+
+        feverCutin.classList.remove('hidden');
+        feverBanner.classList.remove('cutin-anim');
+        void feverBanner.offsetWidth;
+        feverBanner.classList.add('cutin-anim');
+        setTimeout(() => feverCutin.classList.add('hidden'), 1180);
+
+        clearInterval(feverInterval);
+        feverInterval = setInterval(() => {
+          if (!state.isFever || state.isKO) {
+            clearInterval(feverInterval);
+            return;
+          }
+          triggerHit(window.innerWidth / 2, window.innerHeight / 2, true);
+        }, 150);
+        updateHUD();
+      }
+
+      function endFever() {
+        state.isFever = false;
+        clearInterval(feverInterval);
+        document.body.classList.remove('fever-mode');
+        weaponPivot.scale.setScalar(1);
+        updateHUD();
+      }
+
+      function handleKO() {
+        state.isKO = true;
+        endFever();
+        // Immediately cancel any speechSynthesis so there is NO voice after the KO message
+        cancelVoice();
+        playEpicKOBGM();
+        spawnBurst(44, [0xf43f5e, 0xfacc15, 0x38bdf8, 0x4ade80, 0xc084fc, 0xffffff]);
+
+        const t = I18N[state.lang];
+        spawnSpeechBubble(t.koBubble);
+
+        setTimeout(() => {
+          const kcal = Math.round(state.hits * 2.8);
+          document.getElementById('modal-sub').textContent = t.modalSub(state.targetName || t.defaultTarget);
+          document.getElementById('stat-hits').textContent = state.hits.toLocaleString();
+          document.getElementById('stat-dmg').textContent = state.totalDmg.toLocaleString();
+          document.getElementById('stat-kcal').textContent = `${kcal} kcal`;
+          document.getElementById('stat-coins').textContent = `+${state.sessionCoins}`;
+          koModal.classList.remove('hidden');
+        }, 900);
+      }
+
+      function retryGame() {
+        stopKoBgm();
+        cancelVoice();
+        state.hp = state.maxHp;
+        state.hits = 0;
+        state.totalDmg = 0;
+        state.sessionCoins = 0;
+        state.combo = 0;
+        state.comboTimer = 0;
+        state.rage = 0;
+        state.isKO = false;
+        state.koFlyY = 0;
+        state.koSpin = 0;
+        state.rotX = 0;
+        state.rotZ = 0;
+        state.velRX = 0;
+        state.velRZ = 0;
+        state.squash = 0;
+        targetRoot.position.y = 0;
+        targetRoot.rotation.y = 0;
+        comboBox.style.opacity = '0';
+        koModal.classList.add('hidden');
+        endFever();
+        updateHUD();
+      }
+
+      // ============================================================
+      // 11. EVENT LISTENERS
+      // ============================================================
+      function startFromWelcome() {
+        initAudio();
+        const t = I18N[state.lang];
+        const raw = welcomeInput ? welcomeInput.value.trim() : '';
+        if (raw) {
+          state.targetName = raw;
+          state.customNameEdited = true;
+          targetInput.value = raw;
+        } else {
+          state.customNameEdited = false;
+          state.targetName = t.targets[state.targetId];
+        }
+        updatePostitTexture();
+        if (welcomeOverlay) {
+          welcomeOverlay.style.opacity = '0';
+          welcomeOverlay.style.pointerEvents = 'none';
+          setTimeout(() => {
+            welcomeOverlay.classList.add('hidden');
+          }, 300);
+        }
+        if (!state.hasPlayedIntro) {
+          state.hasPlayedIntro = true;
+          speakText(t.intros[state.targetId], true);
+        }
+      }
+
+      if (welcomeStartBtn) {
+        welcomeStartBtn.addEventListener('click', startFromWelcome);
+      }
+      if (welcomeInput) {
+        welcomeInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            startFromWelcome();
+          }
+        });
+        welcomeInput.addEventListener('input', (e) => {
+          const val = e.target.value.trim();
+          state.customNameEdited = val.length > 0;
+          state.targetName = val || I18N[state.lang].targets[state.targetId];
+          targetInput.value = e.target.value;
+          updatePostitTexture();
+        });
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        state.isPointerDown = true;
+        triggerHit(e.clientX, e.clientY, false);
+      });
+      container.addEventListener('pointermove', (e) => {
+        if (!state.isPointerDown) return;
+        triggerHit(e.clientX, e.clientY, false);
+      });
+      window.addEventListener('pointerup', () => { state.isPointerDown = false; });
+
+      targetInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        state.customNameEdited = val.length > 0;
+        state.targetName = val || I18N[state.lang].targets[state.targetId];
+        updatePostitTexture();
+      });
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      document.querySelectorAll('.weapon-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.weapon-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.weapon = btn.dataset.weapon;
+          buildWeapon(state.weapon);
+        });
+      });
+
+      document.getElementById('sfx-btn').addEventListener('click', (e) => {
+        state.sfxMuted = !state.sfxMuted;
+        e.currentTarget.textContent = state.sfxMuted ? '🔇' : '🔊';
+        if (state.sfxMuted) stopKoBgm();
+      });
+
+      document.getElementById('voice-btn').addEventListener('click', (e) => {
+        state.voiceMuted = !state.voiceMuted;
+        e.currentTarget.textContent = state.voiceMuted ? '🤐' : '🗣️';
+        if (state.voiceMuted) cancelVoice();
+      });
+
+      ultBtn.addEventListener('click', activateFever);
+      document.getElementById('btn-retry').addEventListener('click', retryGame);
+
+      document.getElementById('btn-copy').addEventListener('click', () => {
+        const t = I18N[state.lang];
+        const kcal = Math.round(state.hits * 2.8);
+        const text = t.share(state.targetName || t.defaultTarget, state.hits, state.totalDmg, kcal);
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(t.copied);
+        } catch (e) {}
+        document.body.removeChild(ta);
+      });
+
+      window.addEventListener('resize', () => {
+        updateCameraFraming();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // ============================================================
+      // 12. RENDER LOOP
+      // ============================================================
+      let lastTime = performance.now();
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        // Damped spring wobble
+        state.velRX += (-state.rotX * 48 - state.velRX * 6.8) * dt;
+        state.velRZ += (-state.rotZ * 48 - state.velRZ * 6.8) * dt;
+        state.rotX += state.velRX * dt;
+        state.rotZ += state.velRZ * dt;
+        bodyPivot.rotation.set(state.rotX, 0, state.rotZ);
+
+        // Squash & stretch
+        state.squash = Math.max(0, state.squash - dt * 2.4);
+        const s = 0.78;
+        bodyPivot.scale.set(s * (1 + state.squash), s * (1 - state.squash * 0.65), s * (1 + state.squash));
+
+        // Reset hit facial expression
+        if (state.hitFaceTimer > 0) {
+          state.hitFaceTimer -= dt;
+          if (state.hitFaceTimer <= 0) {
+            const restingMood = (state.hp / state.maxHp) < 0.35 ? 'dizzy' : 'normal';
+            drawDollFace(toyFace, 'toy', restingMood);
+            drawDollFace(boyFace, 'boy', restingMood);
+            drawDollFace(girlFace, 'girl', restingMood);
+          }
+        }
+
+        // Orbiting dizzy stars
+        if (dizzyStars.visible) dizzyStars.rotation.y += dt * 3.4;
+
+        // Weapon swing
+        if (state.swingAnim > 0) {
+          state.swingAnim = Math.max(0, state.swingAnim - dt * 7.2);
+          weaponPivot.rotation.x = Math.sin(state.swingAnim * Math.PI) * -1.42;
+          weaponPivot.rotation.z = Math.sin(state.swingAnim * Math.PI) * 0.58;
+        } else {
+          weaponPivot.rotation.x *= 0.84;
+          weaponPivot.rotation.z *= 0.84;
+        }
+
+        // Fever timer
+        if (state.isFever) {
+          state.feverTimer -= dt;
+          if (state.feverTimer <= 0) endFever();
+        }
+
+        // Combo decay
+        if (state.comboTimer > 0) {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) {
+            state.combo = 0;
+            comboBox.style.opacity = '0';
+          }
+        }
+
+        // KO fly-out
+        if (state.isKO) {
+          state.koFlyY += 4.2 * dt;
+          state.koSpin += 7.5 * dt;
+          targetRoot.position.y = state.koFlyY;
+          targetRoot.rotation.y = state.koSpin;
+        }
+
+        // Camera shake
+        if (state.shake > 0) {
+          state.shake = Math.max(0, state.shake - dt * 0.85);
+          camera.position.x = (Math.random() - 0.5) * state.shake;
+        } else {
+          camera.position.x = 0;
+        }
+
+        // 3D Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.userData.vy -= 13 * dt;
+          p.position.x += p.userData.vx * dt;
+          p.position.y += p.userData.vy * dt;
+          p.position.z += p.userData.vz * dt;
+          p.rotation.x += dt * 6;
+          p.rotation.y += dt * 6;
+          p.userData.life -= dt;
+          if (p.userData.life <= 0) {
+            scene.remove(p);
+            particles.splice(i, 1);
+          }
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // Initialize
+      buildTargetModel('notice');
+      buildWeapon('hammer');
+      applyLanguage('ko');
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
