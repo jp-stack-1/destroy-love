@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>너를 사랑해</title>
-  <meta name="description" content="스트레스를 확 날려버리는 3D 타격 게임. 배추김치부터 야구방망이까지 9가지 무기!" />
+  <meta name="description" content="스트레스를 확 날려버리는 3D 타격 게임. 배추김치부터 야구방망이까지 17가지 도구!" />
   <meta property="og:title" content="너를 사랑해" />
-  <meta property="og:description" content="배추김치부터 야구방망이까지, 9가지 무기로 스트레스를 날려보세요." />
+  <meta property="og:description" content="배추김치부터 야구방망이까지, 17가지 도구로 스트레스를 날려보세요." />
   <meta name="theme-color" content="#fce7f3" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>window.THREE || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"><\/script>')</script>
   <!-- Tailwind v3.4 유틸리티 중 실제 사용하는 것만 미리 빌드해 포함 -->
-  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-56{bottom:14rem}.left-0{left:0}.left-1\/2{left:50%}.left-3{left:.75rem}.right-0{right:0}.right-3{right:.75rem}.top-1\/2{top:50%}.top-3{top:.75rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:.125rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[44px\]{min-height:44px}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-y-4{border-top-width:4px;border-bottom-width:4px}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.border-white\/90{border-color:hsla(0,0%,100%,.9)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-200\/85{background-color:rgba(226,232,240,.85)}.bg-slate-200\/90{background-color:rgba(226,232,240,.9)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-950\/25{background-color:rgba(2,6,23,.25)}.bg-slate-950\/40{background-color:rgba(2,6,23,.4)}.bg-slate-950\/60{background-color:rgba(2,6,23,.6)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-500\/90{--tw-gradient-from:rgba(244,63,94,.9) var(--tw-gradient-from-position);--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-600{--tw-gradient-from:#e11d48 var(--tw-gradient-from-position);--tw-gradient-to:rgba(225,29,72,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-orange-500{--tw-gradient-to:rgba(249,115,22,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f97316 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-pink-500{--tw-gradient-to:rgba(236,72,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ec4899 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-500\/90{--tw-gradient-to:rgba(245,158,11,.9) var(--tw-gradient-to-position)}.to-rose-500{--tw-gradient-to:#f43f5e var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:.25rem}.pb-6{padding-bottom:1.5rem}.pt-3{padding-top:.75rem}.pt-7{padding-top:1.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-pink-100\/80{color:rgba(252,231,243,.8)}.text-pink-100\/90{color:rgba(252,231,243,.9)}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.drop-shadow-md,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-100{transition-duration:.1s}.duration-150{transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05}.hover\:scale-105:hover,.hover\:scale-\[1\.01\]:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.01\]:hover{--tw-scale-x:1.01;--tw-scale-y:1.01}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}@media (min-width:640px){.sm\:right-8{right:2rem}.sm\:w-52{width:13rem}.sm\:gap-2{gap:.5rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}</style>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-56{bottom:14rem}.left-0{left:0}.left-1\/2{left:50%}.left-3{left:.75rem}.right-0{right:0}.right-3{right:.75rem}.top-1\/2{top:50%}.top-3{top:.75rem}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mt-0\.5{margin-top:.125rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[44px\]{min-height:44px}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.max-w-4xl{max-width:56rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.resize{resize:both}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.text-wrap{text-wrap:wrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-y-4{border-top-width:4px;border-bottom-width:4px}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-200\/90{border-color:rgba(226,232,240,.9)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/25{border-color:hsla(0,0%,100%,.25)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.border-white\/90{border-color:hsla(0,0%,100%,.9)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-slate-200\/85{background-color:rgba(226,232,240,.85)}.bg-slate-200\/90{background-color:rgba(226,232,240,.9)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-950\/25{background-color:rgba(2,6,23,.25)}.bg-slate-950\/40{background-color:rgba(2,6,23,.4)}.bg-slate-950\/60{background-color:rgba(2,6,23,.6)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-amber-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgba(251,191,36,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-500\/90{--tw-gradient-from:rgba(244,63,94,.9) var(--tw-gradient-from-position);--tw-gradient-to:rgba(244,63,94,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-rose-600{--tw-gradient-from:#e11d48 var(--tw-gradient-from-position);--tw-gradient-to:rgba(225,29,72,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-orange-500{--tw-gradient-to:rgba(249,115,22,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#f97316 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-pink-500{--tw-gradient-to:rgba(236,72,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#ec4899 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-500{--tw-gradient-to:#f59e0b var(--tw-gradient-to-position)}.to-amber-500\/90{--tw-gradient-to:rgba(245,158,11,.9) var(--tw-gradient-to-position)}.to-rose-500{--tw-gradient-to:#f43f5e var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:.25rem}.pb-6{padding-bottom:1.5rem}.pt-3{padding-top:.75rem}.pt-7{padding-top:1.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-pink-100\/80{color:rgba(252,231,243,.8)}.text-pink-100\/90{color:rgba(252,231,243,.9)}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-inner,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-md,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.drop-shadow{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgba(0,0,0,.07)) drop-shadow(0 2px 2px rgba(0,0,0,.06))}.drop-shadow-md,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-100{transition-duration:.1s}.duration-150{transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05}.hover\:scale-105:hover,.hover\:scale-\[1\.01\]:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.01\]:hover{--tw-scale-x:1.01;--tw-scale-y:1.01}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}@media (min-width:640px){.sm\:right-8{right:2rem}.sm\:w-52{width:13rem}.sm\:gap-2{gap:.5rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}</style>
   <style>
     :root {
       --glass-bg: rgba(255, 255, 255, 0.72);
@@ -69,18 +69,18 @@
     /* Weapon dock */
     .weapon-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-      min-width: 0; padding: 3px 2px 5px; border: 2px solid transparent; border-radius: 16px;
+      min-width: 0; padding: 1px 1px 3px; border: 2px solid transparent; border-radius: 14px;
       transition: transform 0.16s ease, background 0.16s ease;
     }
-    .weapon-btn canvas { width: 40px; height: 40px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28)); }
-    .weapon-btn .dice { height: 40px; display: flex; align-items: center; font-size: 27px; line-height: 1; }
-    .weapon-btn span:last-child { max-width: 100%; font-size: 11px; line-height: 1.25; font-weight: 800; color: #1e293b; overflow-wrap: anywhere; text-align: center; letter-spacing: -0.03em; }
+    .weapon-btn canvas { width: 34px; height: 34px; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.28)); }
+    .weapon-btn .dice { height: 34px; display: flex; align-items: center; font-size: 24px; line-height: 1; }
+    .weapon-btn span:last-child { max-width: 100%; font-size: 10.5px; line-height: 1.15; font-weight: 800; color: #1e293b; overflow-wrap: anywhere; text-align: center; letter-spacing: -0.03em; }
     .weapon-btn:active { transform: scale(0.94); }
     button:focus-visible, a:focus-visible { outline: 3px solid #f43f5e; outline-offset: 2px; }
 
     /* Coin chip & evolution */
     .coin-chip { display: block; min-width: 70px; }
-    #coin-val { color: #b45309; }
+    #coin-val { color: #b45309; white-space: nowrap; }
     .coin-bar { display: block; height: 4px; margin-top: 3px; border-radius: 4px; background: rgba(15, 23, 42, 0.14); overflow: hidden; }
     .coin-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--tier, #94a3b8); transition: width 0.25s ease; }
     .evo-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px; background: #f1f5f9; }
@@ -126,8 +126,9 @@
 
     /* 가로로 눕힌 폰: 무기창을 한 줄로 */
     @media (max-height: 520px) {
-      footer.dock-safe { max-width: 640px; }
-      footer .grid-cols-5 { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+      footer.dock-safe { max-width: none; left: 84px; right: 84px; }
+      footer .weapon-grid { grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 0; border-radius: 16px; padding: 3px; }
+      .weapon-btn canvas { width: 100%; height: auto; }
       .weapon-btn span:last-child { display: none; }
     }
 
@@ -165,6 +166,38 @@
       #fever-banner { padding-left: 12px; padding-right: 12px; }
       #fever-banner #fever-text { font-size: 19px; letter-spacing: 0; }
       #welcome-overlay #welcome-title { font-size: 19px; }
+    }
+
+    @media (min-width: 640px) and (min-height: 700px) {
+      .weapon-btn canvas { width: 42px; height: 42px; }
+      .weapon-btn .dice { height: 42px; font-size: 29px; }
+      .weapon-btn span:last-child { font-size: 11.5px; }
+    }
+
+    /* 키가 작은 폰: 표적이 가려지지 않게 두 줄로 줄이고 옆으로 밀어서 봄 */
+    @media (min-height: 521px) and (max-height: 690px) and (max-width: 639px) {
+      footer .weapon-grid {
+        position: relative; grid-template-columns: none; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: calc(100% / 5.6);
+        overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x;
+      }
+      footer .weapon-grid::-webkit-scrollbar { display: none; }
+      .weapon-btn canvas { width: 30px; height: 30px; }
+      .weapon-btn .dice { height: 30px; font-size: 22px; }
+      footer.dock-safe { gap: 5px; bottom: calc(8px + env(safe-area-inset-bottom)); }
+    }
+
+    #music-btn { position: relative; }
+    #music-btn.is-off { filter: grayscale(1); opacity: 0.75; }
+    #music-btn.is-off::after { content: ''; position: absolute; width: 24px; height: 3px; border-radius: 3px; background: #e11d48; box-shadow: 0 0 0 1.5px #fff; transform: rotate(-45deg); }
+    @media (max-width: 374px) {
+      header .w-9 { width: 32px; height: 34px; }
+      header .coin-chip { min-width: 62px; padding-left: 9px; padding-right: 9px; }
+    }
+
+    @media (max-width: 340px) {
+      header .gap-1\.5 { gap: 4px; }
+      #brand-title { font-size: 12px; letter-spacing: -0.05em; }
+      header .px-3\.5:has(#brand-title) { padding-left: 9px; padding-right: 9px; gap: 5px; }
     }
 
     /* Fever vignette */
@@ -352,7 +385,8 @@
           <span class="coin-bar"><i id="tier-fill"></i></span>
         </button>
 
-        <!-- SFX & Voice Mute -->
+        <!-- Music, SFX & Voice Mute -->
+        <button id="music-btn" class="glass-pill w-9 h-9 rounded-2xl flex items-center justify-center text-base hover:scale-105 active:scale-95 transition" title="Music" aria-pressed="true">🎵</button>
         <button id="sfx-btn" class="glass-pill w-9 h-9 rounded-2xl flex items-center justify-center text-base hover:scale-105 active:scale-95 transition" title="SFX">🔊</button>
         <button id="voice-btn" class="glass-pill w-9 h-9 rounded-2xl flex items-center justify-center text-base hover:scale-105 active:scale-95 transition" title="Voice">🗣️</button>
       </div>
@@ -376,7 +410,7 @@
         <span id="lbl-hp" class="text-[11px] font-black text-slate-600">HP</span>
         <div class="flex-1 h-4 bg-slate-200/85 rounded-full overflow-hidden relative shadow-inner">
           <div id="hp-fill" class="h-full hp-shimmer transition-all duration-150" style="width: 100%;"></div>
-          <span id="hp-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">1000 / 1000</span>
+          <span id="hp-text" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white drop-shadow">10000 / 10000</span>
         </div>
       </div>
     </div>
@@ -416,8 +450,8 @@
       </button>
     </div>
 
-    <!-- 9 Weapons Dock (아이콘은 3D 모델에서 자동 생성) -->
-    <div class="glass-pill rounded-3xl p-1.5 grid grid-cols-5 gap-1 w-full pointer-events-auto">
+    <!-- 17 Weapons Dock (아이콘은 3D 모델에서 자동 생성) -->
+    <div class="glass-pill rounded-3xl p-1.5 weapon-grid grid grid-cols-6 gap-0.5 w-full pointer-events-auto">
       <button data-weapon="hammer" class="weapon-btn active">
         <canvas data-thumb="hammer" width="144" height="144"></canvas>
         <span id="wpn-hammer">뿅망치</span>
@@ -453,6 +487,38 @@
       <button data-weapon="kimchi" class="weapon-btn">
         <canvas data-thumb="kimchi" width="144" height="144"></canvas>
         <span id="wpn-kimchi">배추김치</span>
+      </button>
+      <button data-weapon="paddle" class="weapon-btn">
+        <canvas data-thumb="paddle" width="144" height="144"></canvas>
+        <span id="wpn-paddle">탁구채</span>
+      </button>
+      <button data-weapon="golf" class="weapon-btn">
+        <canvas data-thumb="golf" width="144" height="144"></canvas>
+        <span id="wpn-golf">골프채</span>
+      </button>
+      <button data-weapon="papercup" class="weapon-btn">
+        <canvas data-thumb="papercup" width="144" height="144"></canvas>
+        <span id="wpn-papercup">종이컵</span>
+      </button>
+      <button data-weapon="docs" class="weapon-btn">
+        <canvas data-thumb="docs" width="144" height="144"></canvas>
+        <span id="wpn-docs">회사서류</span>
+      </button>
+      <button data-weapon="tofu" class="weapon-btn">
+        <canvas data-thumb="tofu" width="144" height="144"></canvas>
+        <span id="wpn-tofu">두부</span>
+      </button>
+      <button data-weapon="galbi" class="weapon-btn">
+        <canvas data-thumb="galbi" width="144" height="144"></canvas>
+        <span id="wpn-galbi">우대갈비</span>
+      </button>
+      <button data-weapon="samgyup" class="weapon-btn">
+        <canvas data-thumb="samgyup" width="144" height="144"></canvas>
+        <span id="wpn-samgyup">삼겹살</span>
+      </button>
+      <button data-weapon="drumstick" class="weapon-btn">
+        <canvas data-thumb="drumstick" width="144" height="144"></canvas>
+        <span id="wpn-drumstick">닭다리</span>
       </button>
       <button id="random-btn" class="weapon-btn">
         <span class="dice">🎲</span>
@@ -593,6 +659,12 @@
         { id: 'balloon', emoji: '🎈', pitch: 1.28, rate: 1.08 },
         { id: 'fridge',  emoji: '🧊', pitch: 0.88, rate: 0.96 },
         { id: 'pc',      emoji: '💻', pitch: 1.02, rate: 1.06 },
+        { id: 'baseball', emoji: '⚾', pitch: 1.1, rate: 1.04 },
+        { id: 'pingpong', emoji: '🏓', pitch: 1.28, rate: 1.08 },
+        { id: 'golfball', emoji: '⛳', pitch: 1.06, rate: 1.02 },
+        { id: 'harubang', emoji: '🗿', pitch: 0.84, rate: 0.94 },
+        { id: 'watermelon', emoji: '🍉', pitch: 1.16, rate: 1.02 },
+        { id: 'coconut', emoji: '🥥', pitch: 1.0, rate: 1.04 },
       ];
 
       // 받침에 따라 '이/가' 선택
@@ -611,10 +683,17 @@
             notice: '해고통지서', roly: '오뚝이', jelly: '말랑 젤리', cloud: '먹구름',
             bear: '곰돌이인형', boy: '남자인형', girl: '여자인형', tv: '텔레비전',
             balloon: '풍선', fridge: '냉장고', pc: '컴퓨터',
+            baseball: '야구공',
+            pingpong: '탁구공',
+            golfball: '골프공',
+            harubang: '돌하루방',
+            watermelon: '수박',
+            coconut: '코코넛',
           },
-          weapons: { hammer: '뿅망치', slipper: '슬리퍼', keyboard: '키보드', rubber: '고무총', bat: '야구방망이', toothpick: '이쑤시개', pen: '볼펜', hair: '머리카락', kimchi: '배추김치' },
-          weaponLines: { hammer: '뿅뿅 울리잖아요!', slipper: '엄마가 생각나요!', keyboard: '엔터키 튀었어요!', rubber: '어디서 쏜 거야!', bat: '홈런은 안 돼요!', toothpick: '따가워요, 콕콕 좀!', pen: '낙서하지 마세요!', hair: '간지러워, 에취!', kimchi: '앗, 김칫국물! 매워!' },
-          ono: { hammer: ['뿅!', '뿅뿅!'], slipper: ['찰싹!', '짝!'], keyboard: ['와장창!', '타다닥!'], rubber: ['딱!', '피슝!'], bat: ['깡!', '퍽!'], toothpick: ['콕!', '콕콕!'], pen: ['쓱쓱!', '찍!'], hair: ['휘릭!', '찰랑!'], kimchi: ['철썩!', '처얼썩!'] },
+          docStamp: '반려',
+          weapons: { hammer: '뿅망치', slipper: '슬리퍼', keyboard: '키보드', rubber: '고무총', bat: '야구방망이', toothpick: '이쑤시개', pen: '볼펜', hair: '머리카락', kimchi: '배추김치', paddle: '탁구채', golf: '골프채', papercup: '종이컵', docs: '회사서류', tofu: '두부', galbi: '우대갈비', samgyup: '삼겹살', drumstick: '닭다리' },
+          weaponLines: { hammer: '뿅뿅 울리잖아요!', slipper: '엄마가 생각나요!', keyboard: '엔터키 튀었어요!', rubber: '어디서 쏜 거야!', bat: '홈런은 안 돼요!', toothpick: '따가워요, 콕콕 좀!', pen: '낙서하지 마세요!', hair: '간지러워, 에취!', kimchi: '앗, 김칫국물! 매워!', paddle: '스매싱은 반칙이에요!', golf: '나이스 샷은 무슨!', papercup: '앗 뜨거, 커피 쏟았어요!', docs: '결재는 내일 할게요!', tofu: '으악, 두부 범벅이야!', galbi: '이 비싼 갈비로 왜 때려요!', samgyup: '아뜨뜨, 기름 튀어요!', drumstick: '한 입만 먹고 때려요!' },
+          ono: { hammer: ['뿅!', '뿅뿅!'], slipper: ['찰싹!', '짝!'], keyboard: ['와장창!', '타다닥!'], rubber: ['딱!', '피슝!'], bat: ['깡!', '퍽!'], toothpick: ['콕!', '콕콕!'], pen: ['쓱쓱!', '찍!'], hair: ['휘릭!', '찰랑!'], kimchi: ['철썩!', '처얼썩!'], paddle: ['탁!', '스매싱!'], golf: ['나이스 샷!', '깡!'], papercup: ['촤악!', '푸왁!'], docs: ['파바박!', '팔랑!'], tofu: ['철퍽!', '뭉클!'], galbi: ['퍼억!', '묵직!'], samgyup: ['치이익!', '착!'], drumstick: ['바삭!', '와삭!'] },
           tierNames: ['입문', '브론즈', '실버', '골드', '다이아', '레전드'],
           tierDesc: ['손때 묻은 기본 무기', '궤적과 구리 장식', '빛나는 불꽃과 은빛 광택', '황금 무기와 별 폭죽', '크리스털 무기와 파편', '무지개 무기, 그리고 엔딩'],
           random: '랜덤', close: '닫기',
@@ -649,8 +728,15 @@
             balloon: '으악, 터질 것 같아!',
             fridge: '문 좀 닫고 때려요, 냉기 빠져요!',
             pc: '재부팅 중입니다. 때리지 마세요!',
+            baseball: '나를 치면 홈런이야, 살살 쳐!',
+            pingpong: '통통! 난 가벼워서 잘 튀어!',
+            golfball: '벙커에만 빠뜨리지 마세요!',
+            harubang: '혼저옵서예! 나 돌이라 단단하우다!',
+            watermelon: '통통 두드려봐, 잘 익었지?',
+            coconut: '내 껍데기 깰 수 있으면 깨봐!',
           },
           hits: ['아악!', '잘못했어요!', '살려주세요!', '월급 올려드릴게요!', '아야야!', '간지러워요!', '잠깐만요!'],
+          musicModes: ['🎵 음악 켬', '🎵 음악 끔'],
           voiceModes: ['🗣️ 음성 켬', '🤐 음성 끔'],
         },
         en: {
@@ -665,10 +751,17 @@
             notice: 'Dismissal Notice', roly: 'Roly-Poly', jelly: 'Jelly', cloud: 'Storm Cloud',
             bear: 'Teddy Bear', boy: 'Boy Doll', girl: 'Girl Doll', tv: 'TV',
             balloon: 'Balloon', fridge: 'Fridge', pc: 'Computer',
+            baseball: 'Baseball',
+            pingpong: 'Ping-Pong Ball',
+            golfball: 'Golf Ball',
+            harubang: 'Stone Grandpa',
+            watermelon: 'Watermelon',
+            coconut: 'Coconut',
           },
-          weapons: { hammer: 'Hammer', slipper: 'Slipper', keyboard: 'Keyboard', rubber: 'Slingshot', bat: 'Bat', toothpick: 'Toothpick', pen: 'Pen', hair: 'Hair', kimchi: 'Kimchi' },
-          weaponLines: { hammer: 'Stop squeaking at me!', slipper: 'You remind me of Mom!', keyboard: 'There goes the Enter key!', rubber: 'Who shot that?!', bat: 'Not a home run!', toothpick: 'Ow, so pointy!', pen: 'No doodling on me!', hair: 'That tickles, achoo!', kimchi: 'Kimchi juice! So spicy!' },
-          ono: { hammer: ['SQUEAK!', 'BOP!'], slipper: ['SLAP!', 'SMACK!'], keyboard: ['CLACK!', 'CRASH!'], rubber: ['THWIP!', 'TOK!'], bat: ['CLANG!', 'WHAM!'], toothpick: ['POKE!', 'TIK!'], pen: ['SCRIBBLE!', 'SKRRT!'], hair: ['SWISH!', 'WHIP!'], kimchi: ['SPLAT!', 'SPLOSH!'] },
+          docStamp: 'REJECTED',
+          weapons: { hammer: 'Hammer', slipper: 'Slipper', keyboard: 'Keyboard', rubber: 'Slingshot', bat: 'Bat', toothpick: 'Toothpick', pen: 'Pen', hair: 'Hair', kimchi: 'Kimchi', paddle: 'Paddle', golf: 'Golf Club', papercup: 'Paper Cup', docs: 'Files', tofu: 'Tofu', galbi: 'Beef Rib', samgyup: 'Pork Belly', drumstick: 'Drumstick' },
+          weaponLines: { hammer: 'Stop squeaking at me!', slipper: 'You remind me of Mom!', keyboard: 'There goes the Enter key!', rubber: 'Who shot that?!', bat: 'Not a home run!', toothpick: 'Ow, so pointy!', pen: 'No doodling on me!', hair: 'That tickles, achoo!', kimchi: 'Kimchi juice! So spicy!', paddle: 'No smashing allowed!', golf: 'Nice shot? Not nice!', papercup: 'Hot! You spilled coffee!', docs: 'I will sign it tomorrow!', tofu: 'I am covered in tofu!', galbi: 'That rib was expensive!', samgyup: 'Ow, sizzling hot oil!', drumstick: 'Let me have one bite!' },
+          ono: { hammer: ['SQUEAK!', 'BOP!'], slipper: ['SLAP!', 'SMACK!'], keyboard: ['CLACK!', 'CRASH!'], rubber: ['THWIP!', 'TOK!'], bat: ['CLANG!', 'WHAM!'], toothpick: ['POKE!', 'TIK!'], pen: ['SCRIBBLE!', 'SKRRT!'], hair: ['SWISH!', 'WHIP!'], kimchi: ['SPLAT!', 'SPLOSH!'], paddle: ['TOK!', 'SMASH!'], golf: ['FORE!', 'TING!'], papercup: ['SPLASH!', 'SPLOOSH!'], docs: ['FLAP!', 'SHUFFLE!'], tofu: ['SPLOP!', 'SQUISH!'], galbi: ['THUD!', 'WHUMP!'], samgyup: ['SIZZLE!', 'SLAP!'], drumstick: ['CRUNCH!', 'CRISP!'] },
           tierNames: ['Starter', 'Bronze', 'Silver', 'Gold', 'Diamond', 'Legend'],
           tierDesc: ['Well-worn basics', 'Trails and copper trim', 'Sparks and silver shine', 'Golden weapons, star bursts', 'Crystal weapons, shards', 'Rainbow weapons and the ending'],
           random: 'Random', close: 'Close',
@@ -703,8 +796,15 @@
             balloon: 'Careful, I might pop!',
             fridge: 'Close the door, the cold is escaping!',
             pc: 'Updating! Please do not bonk!',
+            baseball: 'Hit me and it is a home run!',
+            pingpong: 'Boing! I am light and bouncy!',
+            golfball: 'Just keep me out of the bunker!',
+            harubang: 'Welcome to Jeju! I am solid rock!',
+            watermelon: 'Knock knock! Am I ripe yet?',
+            coconut: 'Crack my shell if you can!',
           },
           hits: ['Ouch!', 'I am sorry!', 'Mercy please!', 'Have a raise!', 'Bonk!', 'Wait a second!'],
+          musicModes: ['🎵 Music on', '🎵 Music off'],
           voiceModes: ['🗣️ Voice on', '🤐 Voice off'],
         },
         ja: {
@@ -719,10 +819,17 @@
             notice: '解雇通知書', roly: 'だるま', jelly: 'ぷるぷるゼリー', cloud: 'あまぐも',
             bear: 'くまのぬいぐるみ', boy: '男の子人形', girl: '女の子人形', tv: 'テレビ',
             balloon: 'ふうせん', fridge: '冷蔵庫', pc: 'パソコン',
+            baseball: '野球ボール',
+            pingpong: 'ピンポン玉',
+            golfball: 'ゴルフボール',
+            harubang: 'トルハルバン',
+            watermelon: 'スイカ',
+            coconut: 'ココナッツ',
           },
-          weapons: { hammer: 'ピコハン', slipper: 'スリッパ', keyboard: 'キーボード', rubber: 'ゴム銃', bat: 'バット', toothpick: 'つまようじ', pen: 'ボールペン', hair: '髪の毛', kimchi: '白菜キムチ' },
-          weaponLines: { hammer: 'ピコピコうるさい！', slipper: 'お母さんを思い出す！', keyboard: 'エンターキーが飛んだ！', rubber: 'どこから撃ったの！', bat: 'ホームランはダメ！', toothpick: 'チクチクする！', pen: '落書きしないで！', hair: 'くすぐったい、ハクション！', kimchi: 'キムチの汁！辛い！' },
-          ono: { hammer: ['ピコッ！', 'ピコピコ！'], slipper: ['パシッ！', 'ペシッ！'], keyboard: ['ガシャーン！', 'カタカタ！'], rubber: ['パチン！', 'ビシッ！'], bat: ['カキーン！', 'ドカッ！'], toothpick: ['チクッ！', 'プスッ！'], pen: ['カキカキ！', 'シャッ！'], hair: ['ファサッ！', 'シュルッ！'], kimchi: ['ベチャッ！', 'ビターン！'] },
+          docStamp: '却下',
+          weapons: { hammer: 'ピコハン', slipper: 'スリッパ', keyboard: 'キーボード', rubber: 'ゴム銃', bat: 'バット', toothpick: 'つまようじ', pen: 'ボールペン', hair: '髪の毛', kimchi: '白菜キムチ', paddle: 'ラケット', golf: 'ゴルフ', papercup: '紙コップ', docs: '書類', tofu: '豆腐', galbi: 'カルビ', samgyup: '豚バラ', drumstick: 'チキン' },
+          weaponLines: { hammer: 'ピコピコうるさい！', slipper: 'お母さんを思い出す！', keyboard: 'エンターキーが飛んだ！', rubber: 'どこから撃ったの！', bat: 'ホームランはダメ！', toothpick: 'チクチクする！', pen: '落書きしないで！', hair: 'くすぐったい、ハクション！', kimchi: 'キムチの汁！辛い！', paddle: 'スマッシュは反則！', golf: 'ナイスショットじゃない！', papercup: '熱っ！コーヒーこぼれた！', docs: '決裁は明日します！', tofu: '豆腐まみれだよ！', galbi: '高いカルビで叩かないで！', samgyup: 'あちち、油がはねた！', drumstick: '一口だけ食べさせて！' },
+          ono: { hammer: ['ピコッ！', 'ピコピコ！'], slipper: ['パシッ！', 'ペシッ！'], keyboard: ['ガシャーン！', 'カタカタ！'], rubber: ['パチン！', 'ビシッ！'], bat: ['カキーン！', 'ドカッ！'], toothpick: ['チクッ！', 'プスッ！'], pen: ['カキカキ！', 'シャッ！'], hair: ['ファサッ！', 'シュルッ！'], kimchi: ['ベチャッ！', 'ビターン！'], paddle: ['カッ！', 'スマッシュ！'], golf: ['カキーン！', 'ファー！'], papercup: ['バシャッ！', 'ビシャッ！'], docs: ['バサバサ！', 'パラパラ！'], tofu: ['ベチャッ！', 'ぐちゃっ！'], galbi: ['ドスッ！', 'ズシン！'], samgyup: ['ジュワ〜！', 'ペチッ！'], drumstick: ['サクッ！', 'ザクッ！'] },
           tierNames: ['入門', 'ブロンズ', 'シルバー', 'ゴールド', 'ダイヤ', 'レジェンド'],
           tierDesc: ['使い込んだ基本武器', '軌跡と銅の飾り', '火花と銀の輝き', '黄金の武器と星', 'クリスタルの武器と破片', '虹色の武器、そしてエンディング'],
           random: 'ランダム', close: '閉じる',
@@ -757,8 +864,15 @@
             balloon: '割れちゃうからやめて！',
             fridge: 'ドア閉めて！冷気が逃げるよ！',
             pc: '再起動中です！叩かないで！',
+            baseball: '打たれたらホームランだよ！',
+            pingpong: 'ぽんぽん！軽くてよく跳ねるよ！',
+            golfball: 'バンカーだけは勘弁して！',
+            harubang: '済州島へようこそ！石だから硬いよ！',
+            watermelon: 'コンコン、よく熟れてるでしょ？',
+            coconut: 'この殻、割れるかな？',
           },
           hits: ['いたっ！', 'ごめんなさい！', '助けて〜！', 'お給料上げます！', 'ひぇっ！', 'ちょっと待って！'],
+          musicModes: ['🎵 音楽オン', '🎵 音楽オフ'],
           voiceModes: ['🗣️ 音声オン', '🤐 音声オフ'],
         },
         zh: {
@@ -773,10 +887,17 @@
             notice: '解雇通知书', roly: '不倒翁', jelly: '果冻', cloud: '乌云',
             bear: '泰迪熊', boy: '男孩玩偶', girl: '女孩玩偶', tv: '电视机',
             balloon: '气球', fridge: '冰箱', pc: '电脑',
+            baseball: '棒球',
+            pingpong: '乒乓球',
+            golfball: '高尔夫球',
+            harubang: '石头爷爷',
+            watermelon: '西瓜',
+            coconut: '椰子',
           },
-          weapons: { hammer: '玩具锤', slipper: '拖鞋', keyboard: '键盘', rubber: '弹弓', bat: '棒球棍', toothpick: '牙签', pen: '圆珠笔', hair: '头发', kimchi: '辣白菜' },
-          weaponLines: { hammer: '别再叽叽响了！', slipper: '让我想起了妈妈！', keyboard: '回车键飞了！', rubber: '谁在射我！', bat: '别打全垒打！', toothpick: '好扎好扎！', pen: '别在我身上乱画！', hair: '好痒，阿嚏！', kimchi: '泡菜汁！好辣！' },
-          ono: { hammer: ['啾！', '啾啾！'], slipper: ['啪！', '啪嗒！'], keyboard: ['哗啦！', '哒哒！'], rubber: ['嗖！', '啪！'], bat: ['铛！', '砰！'], toothpick: ['戳！', '戳戳！'], pen: ['唰唰！', '刷！'], hair: ['嗖！', '甩！'], kimchi: ['啪叽！', '噗叽！'] },
+          docStamp: '驳回',
+          weapons: { hammer: '玩具锤', slipper: '拖鞋', keyboard: '键盘', rubber: '弹弓', bat: '棒球棍', toothpick: '牙签', pen: '圆珠笔', hair: '头发', kimchi: '辣白菜', paddle: '乒乓球拍', golf: '高尔夫球杆', papercup: '纸杯', docs: '公司文件', tofu: '豆腐', galbi: '牛排骨', samgyup: '五花肉', drumstick: '鸡腿' },
+          weaponLines: { hammer: '别再叽叽响了！', slipper: '让我想起了妈妈！', keyboard: '回车键飞了！', rubber: '谁在射我！', bat: '别打全垒打！', toothpick: '好扎好扎！', pen: '别在我身上乱画！', hair: '好痒，阿嚏！', kimchi: '泡菜汁！好辣！', paddle: '扣杀犯规！', golf: '什么好球呀！', papercup: '好烫！咖啡洒了！', docs: '明天再签字！', tofu: '满身都是豆腐！', galbi: '这排骨很贵的！', samgyup: '烫烫烫，油溅出来了！', drumstick: '让我先吃一口！' },
+          ono: { hammer: ['啾！', '啾啾！'], slipper: ['啪！', '啪嗒！'], keyboard: ['哗啦！', '哒哒！'], rubber: ['嗖！', '啪！'], bat: ['铛！', '砰！'], toothpick: ['戳！', '戳戳！'], pen: ['唰唰！', '刷！'], hair: ['嗖！', '甩！'], kimchi: ['啪叽！', '噗叽！'], paddle: ['哒！', '扣杀！'], golf: ['铛！', '好球！'], papercup: ['哗！', '泼！'], docs: ['哗啦啦！', '啪啪！'], tofu: ['啪叽！', '噗！'], galbi: ['咚！', '砰！'], samgyup: ['滋啦！', '啪！'], drumstick: ['咔嚓！', '酥脆！'] },
           tierNames: ['入门', '青铜', '白银', '黄金', '钻石', '传说'],
           tierDesc: ['用惯了的基本武器', '轨迹与铜饰', '火花与银光', '黄金武器与星星', '水晶武器与碎片', '彩虹武器与结局'],
           random: '随机', close: '关闭',
@@ -811,8 +932,15 @@
             balloon: '小心点，我要炸了！',
             fridge: '关门啊，冷气都跑了！',
             pc: '正在重启中，别敲我！',
+            baseball: '打中我就是全垒打！',
+            pingpong: '嘭嘭！我又轻又会弹！',
+            golfball: '别把我打进沙坑！',
+            harubang: '欢迎来到济州岛！我可是石头！',
+            watermelon: '敲敲看，熟了吧？',
+            coconut: '有本事就敲开我的壳！',
           },
           hits: ['哎呀！', '我错了！', '饶命啊！', '给你加薪！', '好痛！', '等一下！'],
+          musicModes: ['🎵 开启音乐', '🎵 关闭音乐'],
           voiceModes: ['🗣️ 开启语音', '🤐 关闭语音'],
         },
       };
@@ -826,8 +954,8 @@
         customNameEdited: false,
         targetName: '해고통지서',
         weapon: 'hammer',
-        maxHp: 1000,
-        hp: 1000,
+        maxHp: 10000, // 표적 체력
+        hp: 10000,
         coins: 0,
         tier: 0,
         started: false,
@@ -961,6 +1089,22 @@
             noise('bandpass', 3000 * r, 4400, 2.4, 0.05, 0.19 * v); noise('bandpass', 4300 * r, 2700, 2.4, 0.055, 0.17, 0.055); tone('triangle', 900, 420, 0.03, 0.11);
           } else if (weapon === 'hair') { // 찰랑, 휙
             noise('highpass', 2600, 5200, 0.7, 0.055, 0.24 * v); noise('bandpass', 1500 * r, 800, 1, 0.05, 0.28);
+          } else if (weapon === 'paddle') { // 탁!
+            tone('sine', 1180 * r, 760, 0.045, 0.26 * v); noise('bandpass', 1700 * r, 1000, 3, 0.035, 0.5 * v); tone('sine', 1500 * r, 1250, 0.04, 0.1, 0.13);
+          } else if (weapon === 'golf') { // 깡~
+            [2350, 3720, 5100].forEach((f, i) => tone('sine', f * r, f * r * 0.995, 0.42 - i * 0.1, (0.1 - i * 0.025) * v)); noise('bandpass', 3000, 1500, 2, 0.035, 0.6 * v); tone('sine', 170, 60, 0.14, 0.32);
+          } else if (weapon === 'papercup') { // 촤악!
+            noise('bandpass', 1500 * r, 480, 0.9, 0.2, 0.55 * v); noise('highpass', 3600, 2200, 0.7, 0.05, 0.22); tone('sine', 260, 110, 0.07, 0.18); noise('bandpass', 900, 2200, 5, 0.1, 0.16, 0.1);
+          } else if (weapon === 'docs') { // 파바박!
+            for (let i = 0; i < 5; i++) noise('bandpass', rand(2400, 4600), 1800, 1.3, 0.045, 0.26 * v, i * rand(0.018, 0.034)); noise('lowpass', 1300, 340, 1, 0.07, 0.42); tone('sine', 200, 90, 0.06, 0.16);
+          } else if (weapon === 'tofu') { // 철퍽
+            noise('lowpass', 1100 * r, 220, 1.6, 0.15, 0.8 * v); tone('sine', 300 * r, 84, 0.12, 0.3); noise('bandpass', 420, 1050, 7, 0.09, 0.32, 0.06);
+          } else if (weapon === 'galbi') { // 퍼억!
+            tone('sine', 165 * r, 50, 0.19, 0.46 * v); noise('lowpass', 1300 * r, 260, 1.2, 0.12, 0.7 * v); noise('bandpass', 1500, 800, 3, 0.035, 0.42);
+          } else if (weapon === 'samgyup') { // 철썩 + 치이익
+            noise('bandpass', 1500 * r, 620, 0.9, 0.09, 0.66 * v); tone('sine', 220 * r, 70, 0.1, 0.26); noise('highpass', 5200, 6400, 0.8, 0.42, 0.085, 0.06);
+          } else if (weapon === 'drumstick') { // 바삭!
+            for (let i = 0; i < 6; i++) noise('bandpass', rand(2600, 5400), 2000, 2.4, 0.024, 0.36 * v, i * rand(0.009, 0.022)); tone('sine', 190 * r, 66, 0.12, 0.34); noise('lowpass', 1000, 260, 1, 0.08, 0.4);
           } else { // 철썩!
             noise('lowpass', 2300 * r, 340, 1.4, 0.14, 0.85 * v); noise('bandpass', 1150, 420, 1.2, 0.06, 0.5); tone('sine', 230 * r, 62, 0.12, 0.32);
             noise('bandpass', 620, 1700, 6, 0.09, 0.32, 0.075);
@@ -1007,6 +1151,7 @@
           if (!initAudio()) return;
           stopKoBgm();
           const now = audioCtx.currentTime;
+          bgm.duckUntil = now + 4.4;
           // Warm orchestral chord progression: C -> F -> G -> C
           const chords = [
             { t: 0.0,  dur: 0.95, freqs: [130.81, 196.00, 261.63, 329.63, 392.00] },
@@ -1071,6 +1216,75 @@
           });
         } catch (e) {}
       }
+
+      // ============================================================
+      // 3-1. BACKGROUND MUSIC — 파헬벨 '캐논 D장조' (17세기 작곡, 저작권 만료)
+      //   녹음 파일 없이 오르골 음색으로 직접 연주하므로 음원 저작권 문제가 없습니다.
+      //   BGM_VOLUME 만 바꾸면 크기를 조절할 수 있습니다. (0 = 무음)
+      // ============================================================
+      const BGM_VOLUME = 0.7;
+      const BGM_BEAT = 0.98; // 한 박(초) — 클수록 느림
+      const CANON_ARP = [[50, 57, 62, 66], [45, 52, 57, 61], [47, 54, 59, 62], [42, 49, 54, 57], [43, 50, 55, 59], [50, 57, 62, 66], [43, 50, 55, 59], [45, 52, 57, 61]];
+      const CANON = {
+        a: { step: 2,   n: [78, 76, 74, 73, 71, 69, 71, 73] },
+        b: { step: 2,   n: [74, 73, 71, 69, 67, 66, 67, 64] },
+        c: { step: 1,   n: [74, 78, 81, 79, 78, 74, 78, 76, 74, 71, 74, 81, 79, 83, 81, 79] },
+        d: { step: 0.5, n: [74, 73, 74, 62, 61, 69, 64, 66, 62, 74, 73, 71, 73, 78, 81, 83, 79, 78, 76, 79, 78, 76, 74, 73, 71, 69, 67, 66, 64, 67, 66, 64] },
+      };
+      const CANON_FORM = ['', 'a', 'ab', 'c', 'cb', 'd', 'da', 'ab']; // 한 바퀴 약 2분, 계속 반복
+      const bgm = { on: true, bus: null, beat: 0, next: 0, timer: 0, duckUntil: 0 };
+
+      function bgmNote(midi, t, vol, dur) { // 맑고 짧게 울리는 오르골
+        const f = 440 * Math.pow(2, (midi - 69) / 12);
+        [[1, 1, 1], [2, 0.22, 0.55], [4, 0.07, 0.22]].forEach(([k, v, d]) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain(), len = dur * d;
+          o.type = 'sine'; o.frequency.value = f * k;
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol * v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+          o.connect(g); g.connect(bgm.bus); o.start(t); o.stop(t + len + 0.03);
+        });
+      }
+      function bgmBeat(beat, t) {
+        const pos = beat % 16, part = CANON_FORM[Math.floor(beat / 16) % CANON_FORM.length], chord = CANON_ARP[Math.floor(pos / 2)], half = (pos % 2) * 2;
+        for (let i = 0; i < 2; i++) bgmNote(chord[half + i], t + i * BGM_BEAT / 2, half + i ? 0.05 : 0.085, 2.4);
+        [...part].forEach((k, voice) => {
+          const m = CANON[k];
+          for (let q = 0; q < 1; q += Math.min(1, m.step)) {
+            const at = pos + q;
+            if (at % m.step === 0) bgmNote(m.n[at / m.step], t + q * BGM_BEAT + 0.012 * voice, voice ? 0.06 : 0.1, m.step >= 2 ? 3 : 1.9);
+          }
+        });
+      }
+      function bgmSchedule(until) {
+        while (bgm.next < until) { bgmBeat(bgm.beat++, bgm.next); bgm.next += BGM_BEAT; }
+      }
+      function bgmTick() {
+        if (!audioCtx || !bgm.bus || audioCtx.state === 'suspended') return;
+        const now = audioCtx.currentTime;
+        if (bgm.next < now) bgm.next = now + 0.1;
+        if (bgm.on) bgmSchedule(now + 1.6);
+        let talking = false;
+        try { talking = 'speechSynthesis' in window && window.speechSynthesis.speaking; } catch (e) {}
+        const level = !bgm.on || now < bgm.duckUntil ? 0 : talking ? BGM_VOLUME * 0.45 : BGM_VOLUME; // 말할 때·KO 음악 때는 작게
+        bgm.bus.gain.setTargetAtTime(level, now, level ? 0.5 : 0.12);
+      }
+      function startBgm() {
+        try {
+          if (!initAudio()) return;
+          if (!bgm.bus) {
+            bgm.bus = audioCtx.createGain(); bgm.bus.gain.value = 0.0001;
+            const soft = audioCtx.createBiquadFilter(), echo = audioCtx.createDelay(1), fb = audioCtx.createGain(), wet = audioCtx.createGain();
+            soft.type = 'lowpass'; soft.frequency.value = 3200; echo.delayTime.value = 0.37; fb.gain.value = 0.32; wet.gain.value = 0.3;
+            bgm.bus.connect(soft); soft.connect(masterGain); soft.connect(echo); echo.connect(fb); fb.connect(echo); echo.connect(wet); wet.connect(masterGain); // 은은한 잔향
+          }
+          if (!bgm.timer) bgm.timer = setInterval(bgmTick, 400);
+          bgmTick();
+        } catch (e) {}
+      }
+      // 다른 앱으로 넘어가면 소리를 멈추고, 돌아오면 이어서 재생
+      document.addEventListener('visibilitychange', () => {
+        if (!audioCtx) return;
+        try { (document.hidden ? audioCtx.suspend() : audioCtx.resume()).catch(() => {}); } catch (e) {}
+      });
 
       function pickNaturalVoice(langCode) {
         try {
@@ -1284,7 +1498,7 @@
       }
 
       function updatePostitTexture() {
-        const text = (state.targetName || I18N[state.lang].defaultTarget).slice(0, 14);
+        const text = (state.targetName || I18N[state.lang].defaultTarget).slice(0, 26);
         postitCtx.clearRect(0, 0, 1024, 300);
         // Shadow
         postitCtx.fillStyle = 'rgba(15, 23, 42, 0.14)';
@@ -1721,7 +1935,7 @@
       }
 
       // ============================================================
-      // 7. 11 SWITCHABLE 3D ART-TOY TARGETS
+      // 7. 17 SWITCHABLE 3D ART-TOY TARGETS
       // ============================================================
       let currentTargetMesh = null;
 
@@ -1971,7 +2185,7 @@
           const base = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.09, 0.56), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.75, roughness: 0.28 }));
           base.position.y = 0.08;
           g.add(monitor, screen, pcGlass, stand, base);
-        }
+        } else buildExtraTarget(id, g, curvedFace);
 
         currentTargetMesh = g;
         bodyPivot.add(g);
@@ -1980,7 +2194,7 @@
         bandages.length = 0;
         bodyPivot.rotation.set(0, 0, 0); bodyPivot.scale.setScalar(0.78);
         scene.updateMatrixWorld(true);
-        [[-0.42, 1.62, 0.5], [0.44, 1.12, -0.45], [0.1, 2.12, 0.14]].forEach(([x, y, rot]) => {
+        (BANDAGE_AT[id] || [[-0.42, 1.62, 0.5], [0.44, 1.12, -0.45], [0.1, 2.12, 0.14]]).forEach(([x, y, rot]) => {
           let d = null;
           for (let k = 1; k >= 0 && !d; k -= 0.2) {
             raycaster.set(new V3(x * k * 0.78, (1.1 + (y - 1.1) * k) * 0.78, 6), new V3(0, 0, -1));
@@ -1989,6 +2203,7 @@
           }
           if (d) { d.mesh.visible = false; bandages.push(d.mesh); }
         });
+        buildCracks(id, g);
       }
 
       // ============================================================
@@ -1997,11 +2212,11 @@
       // ============================================================
       const TIERS = [
         { at: 0,    icon: '🪙', hex: '#94a3b8', color: 0xe2e8f0, bg: 'radial-gradient(circle at 20% 15%, #f5f3ff 0%, #fce7f3 42%, #ffedd5 100%)' },
-        { at: 60,   icon: '🥉', hex: '#b45309', color: 0xc97a3a, bg: 'radial-gradient(circle at 24% 12%, #fff7ed 0%, #fed7aa 52%, #fda4af 100%)' },
-        { at: 200,  icon: '🥈', hex: '#64748b', color: 0xdbe4ee, bg: 'radial-gradient(circle at 70% 10%, #ffffff 0%, #cbdcf5 50%, #a5b4fc 100%)' },
-        { at: 450,  icon: '🥇', hex: '#d97706', color: 0xffc53d, bg: 'radial-gradient(circle at 50% 38%, #fffbeb 0%, #fcd34d 55%, #f59e0b 100%)' },
-        { at: 900,  icon: '💎', hex: '#0891b2', color: 0x7deaff, bg: 'radial-gradient(circle at 50% 40%, #ecfeff 0%, #67e8f9 48%, #818cf8 100%)' },
-        { at: 1600, icon: '👑', hex: '#c026d3', color: 0xff7ad9, bg: 'radial-gradient(circle at 50% 42%, #fef08a 0%, #fb7185 38%, #a21caf 70%, #4c1d95 100%)' },
+        { at: 600,  icon: '🥉', hex: '#b45309', color: 0xc97a3a, bg: 'radial-gradient(circle at 24% 12%, #fff7ed 0%, #fed7aa 52%, #fda4af 100%)' },
+        { at: 2000, icon: '🥈', hex: '#64748b', color: 0xdbe4ee, bg: 'radial-gradient(circle at 70% 10%, #ffffff 0%, #cbdcf5 50%, #a5b4fc 100%)' },
+        { at: 4500, icon: '🥇', hex: '#d97706', color: 0xffc53d, bg: 'radial-gradient(circle at 50% 38%, #fffbeb 0%, #fcd34d 55%, #f59e0b 100%)' },
+        { at: 9000, icon: '💎', hex: '#0891b2', color: 0x7deaff, bg: 'radial-gradient(circle at 50% 40%, #ecfeff 0%, #67e8f9 48%, #818cf8 100%)' },
+        { at: 16000,icon: '👑', hex: '#c026d3', color: 0xff7ad9, bg: 'radial-gradient(circle at 50% 42%, #fef08a 0%, #fb7185 38%, #a21caf 70%, #4c1d95 100%)' },
       ];
       const SAVE_KEY = 'iloveyou-game-coins';
 
@@ -2513,7 +2728,7 @@
       }
 
       // ============================================================
-      // 12. NINE EVOLVING WEAPONS
+      // 12. SEVENTEEN EVOLVING WEAPONS
       //     로컬 +Y = 손잡이→끝, +X = 때리는 방향
       // ============================================================
       const WEAPONS = {
@@ -2526,6 +2741,14 @@
         pen:       { type: 'thrust', dmg: 16, crit: 0.16, cd: 70,  force: 0.42, L: 1.5,  d: [-0.55, 0.32, -0.8], into: [0, -1, 0], yaw: 0.4 },
         hair:      { type: 'swing',  dmg: 14, crit: 0.12, cd: 60,  force: 0.35, L: 1.0,  stand: 0.12, d: [-0.8, 0.3, -0.35],   into: [-0.5, -0.1, -1],  wind: 1.7,  yaw: 0.3, floppy: 1 },
         kimchi:    { type: 'swing',  dmg: 28, crit: 0.2,  cd: 130, force: 1.2,  L: 0.92, stand: 0.14, d: [-0.7, 0.45, -0.2],   into: [-0.5, -0.15, -1], wind: 1.7,  yaw: -0.7, floppy: 1 },
+        paddle:    { type: 'swing',  dmg: 20, crit: 0.18, cd: 60,  force: 0.8,  L: 1.0,  stand: 0.05, d: [-0.7, 0.5, -0.25],   into: [-0.1, -0.1, -1],  wind: 1.4,  yaw: -1.05 },
+        golf:      { type: 'swing',  dmg: 40, crit: 0.22, cd: 190, force: 1.7,  L: 1.36, stand: 0.12, d: [-0.86, 0.18, -0.1],  into: [-0.7, 0.05, -1],  wind: 2.0,  yaw: -0.6 },
+        papercup:  { type: 'throw',  dmg: 18, crit: 0.16, cd: 130, force: 0.5,  L: 0.36, yaw: 0, solid: 1 },
+        docs:      { type: 'swing',  dmg: 19, crit: 0.16, cd: 70,  force: 0.75, L: 0.8,  stand: 0.1,  d: [-0.66, 0.55, -0.25], into: [-0.3, -0.05, -1], wind: 1.6,  yaw: -1.05, floppy: 1 },
+        tofu:      { type: 'throw',  dmg: 22, crit: 0.14, cd: 130, force: 0.6,  L: 0.36, yaw: 0.45, solid: 1 },
+        galbi:     { type: 'swing',  dmg: 36, crit: 0.2,  cd: 160, force: 1.5,  L: 1.02, stand: 0.24, d: [-0.78, 0.38, -0.2],  into: [-0.4, -0.05, -1], wind: 1.7,  yaw: -0.95 },
+        samgyup:   { type: 'swing',  dmg: 25, crit: 0.2,  cd: 110, force: 1.0,  L: 0.95, stand: 0.08, d: [-0.7, 0.48, -0.2],   into: [-0.45, -0.1, -1], wind: 1.7,  yaw: -1.0, floppy: 1 },
+        drumstick: { type: 'swing',  dmg: 27, crit: 0.2,  cd: 100, force: 1.1,  L: 1.06, stand: 0.3,  d: [-0.74, 0.44, -0.25], into: [-0.25, -0.1, -1], wind: 1.5,  yaw: 0 },
       };
       const WEAPON_IDS = Object.keys(WEAPONS);
       const INK = [0x1d4ed8, 0x111827, 0x7c3aed, 0xd97706, 0x06b6d4, 0xec4899];
@@ -2758,7 +2981,7 @@
         WEAPON_IDS.forEach((id) => {
           const cv = document.querySelector(`canvas[data-thumb="${id}"]`); if (!cv) return;
           const m = makeWeapon(id, state.tier), holder = new THREE.Group(), spin = new THREE.Group();
-          m.rotation.y = WEAPONS[id].yaw; spin.add(m); spin.rotation.z = id === 'toothpick' || id === 'rubber' ? 0 : 0.62; holder.add(spin); thumbScene.add(holder);
+          m.rotation.y = WEAPONS[id].yaw; spin.add(m); spin.rotation.z = id === 'toothpick' || id === 'rubber' ? 0 : id === 'papercup' ? 0.14 : id === 'tofu' ? 0 : 0.62; holder.add(spin); if (WEAPONS[id].solid) holder.rotation.x = 0.5; thumbScene.add(holder);
           const box = new THREE.Box3().setFromObject(holder, true), c = box.getCenter(new V3()), s = box.getSize(new V3());
           const half = Math.max(s.x, s.y) * 0.54;
           thumbCam.left = c.x - half; thumbCam.right = c.x + half; thumbCam.top = c.y + half; thumbCam.bottom = c.y - half; thumbCam.updateProjectionMatrix();
@@ -2794,7 +3017,7 @@
           if (cfg.floppy) { rig.flex = -1.1; rig.flexV = 10; }
         } else {
           a.from = weaponPivot.localToWorld(new V3(0, cfg.L, cfg.type === 'shot' ? 0.1 : 0));
-          if (!shotMesh) { shotMesh = cfg.type === 'shot' ? new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 14), ammoMat(state.tier)) : new THREE.Mesh(pickGeo, pickMat(state.tier)); scene.add(shotMesh); }
+          if (!shotMesh) { shotMesh = cfg.solid ? makeProjectile(state.weapon) : cfg.type === 'shot' ? new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 14), ammoMat(state.tier)) : new THREE.Mesh(pickGeo, pickMat(state.tier)); scene.add(shotMesh); }
           shotMesh.visible = true;
           if (cfg.type === 'shot') { rig.pull = 0.75; rig.pullV = -26; }
         }
@@ -2836,13 +3059,15 @@
             weaponPivot.position.copy(restP).add(D1.set(0, rec * 0.05, rec * 0.16)); weaponPivot.quaternion.copy(restQ);
             if (a.t < T && shotMesh) {
               const k = a.t / T; shotMesh.position.lerpVectors(a.from, a.hit.point, k); shotMesh.position.y += Math.sin(k * Math.PI) * 0.12;
-              D1.copy(a.hit.point).sub(a.from).normalize(); shotMesh.quaternion.setFromUnitVectors(new V3(0, 1, 0), D1); shotMesh.scale.setScalar(rig.size);
+              D1.copy(a.hit.point).sub(a.from).normalize(); shotMesh.quaternion.setFromUnitVectors(new V3(0, 1, 0), D1); if (a.cfg.solid) shotMesh.rotation.set(-0.5 - k * 2.2, 0, 0.5 * k); shotMesh.scale.setScalar(rig.size);
               if (a.id === 'toothpick') shotMesh.position.addScaledVector(D1, -0.62 * rig.size * k);
             } else if (shotMesh) shotMesh.visible = false;
+            if (a.cfg.solid && a.t > 0.12 && !a.back) { a.back = true; rig.pop = 0.25; }
             if (a.t > 0.2) atk = null;
           }
         } else { weaponPivot.position.lerp(restP, Math.min(1, dt * 14)); weaponPivot.quaternion.slerp(restQ, Math.min(1, dt * 14)); }
 
+        weaponMesh.visible = !(atk && atk.cfg.solid && atk.t < 0.12); // 던진 도구는 잠깐 손에서 사라짐
         // 출렁이는 재질(머리카락·김치)과 고무줄 스프링
         const wm = weaponMesh.userData;
         if (wm.floppy) {
@@ -2976,6 +3201,421 @@
       }
 
       // ============================================================
+      // 13-2. 추가 도구 8종 (탁구채·골프채·종이컵·회사서류·두부·우대갈비·삼겹살·닭다리)
+      // ============================================================
+      const lazy = (fn) => { let v; return () => v || (v = fn()); };
+      const speckle = (c, w, h, n, cols, a, b) => {
+        for (let i = 0; i < n; i++) { c.fillStyle = pick(cols); c.save(); c.translate(Math.random() * w, Math.random() * h); c.rotate(Math.random() * 6.3); c.fillRect(0, 0, rand(a, b), rand(a, b) * 0.7); c.restore(); }
+      };
+      const softBlobs = (c, w, h, n, cols, a, b, al) => {
+        for (let i = 0; i < n; i++) {
+          const x = Math.random() * w, y = Math.random() * h, r = rand(a, b), g = c.createRadialGradient(x, y, 0, x, y, r), col = pick(cols);
+          g.addColorStop(0, `rgba(${col},${rand(al * 0.4, al)})`); g.addColorStop(1, `rgba(${col},0)`);
+          c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+      };
+
+      const grillTex = lazy(() => paint(512, 512, (c, w, h) => { // 양념 바른 구운 갈비
+        c.fillStyle = '#8a3c17'; c.fillRect(0, 0, w, h);
+        softBlobs(c, w, h, 90, ['176,84,30', '92,34,12', '205,112,44', '70,24,10'], 18, 74, 0.7);
+        for (let i = 0; i < 7; i++) { // 석쇠 자국
+          const y = 34 + i * 74, g = c.createLinearGradient(0, y - 15, 0, y + 15);
+          g.addColorStop(0, 'rgba(24,9,4,0)'); g.addColorStop(0.5, 'rgba(24,9,4,0.88)'); g.addColorStop(1, 'rgba(24,9,4,0)');
+          c.fillStyle = g; c.save(); c.translate(0, 0); c.transform(1, 0.12, 0, 1, 0, 0); c.fillRect(-10, y - 46, w + 20, 30); c.restore();
+        }
+        speckle(c, w, h, 150, ['#f6e3b4', '#fff1cf'], 4, 8); // 참깨
+        speckle(c, w, h, 60, ['#4d8a2a', '#7fae4a'], 4, 9);
+      }));
+      const porkTex = lazy(() => paint(256, 512, (c, w, h) => { // 삼겹살: 껍질-비계-살코기 층
+        const bands = [['#c98a5a', 0.07], ['#fff0e2', 0.17], ['#d9665f', 0.16], ['#ffe9dc', 0.11], ['#cf5750', 0.2], ['#fff0e2', 0.09], ['#dc6f66', 0.2]];
+        let x = 0; bands.forEach(([col, k]) => {
+          c.fillStyle = col; c.beginPath(); c.moveTo(x * w, 0);
+          for (let y = 0; y <= h; y += 16) c.lineTo(x * w + Math.sin(y * 0.021 + x * 20) * (x ? 9 : 0), y);
+          c.lineTo(w, h); c.lineTo(w, 0); c.fill(); x += k;
+        });
+        softBlobs(c, w, h, 60, ['255,236,222', '176,52,44', '150,82,34'], 10, 36, 0.4);
+        for (let i = 0; i < 26; i++) { c.strokeStyle = 'rgba(255,240,230,0.55)'; c.lineWidth = rand(1, 3); const a = rand(0.3, 0.95) * w, y = Math.random() * h; c.beginPath(); c.moveTo(a, y); c.quadraticCurveTo(a + 10, y + 24, a + rand(-8, 8), y + 52); c.stroke(); }
+        [90, 210, 330, 450].forEach((y) => { const g = c.createLinearGradient(0, y - 16, 0, y + 16); g.addColorStop(0, 'rgba(96,42,14,0)'); g.addColorStop(0.5, 'rgba(96,42,14,0.62)'); g.addColorStop(1, 'rgba(96,42,14,0)'); c.fillStyle = g; c.fillRect(0, y - 16, w, 32); });
+      }));
+      const crustTex = lazy(() => paint(512, 512, (c, w, h) => { // 바삭한 튀김옷
+        c.fillStyle = '#d98a2b'; c.fillRect(0, 0, w, h);
+        softBlobs(c, w, h, 260, ['246,184,84', '168,88,20', '232,150,48', '134,64,14', '255,212,128'], 8, 34, 0.75);
+        speckle(c, w, h, 340, ['#8a4710', '#ffd98c', '#f5b654', '#5f2f0a'], 3, 7);
+      }));
+      const docTex = lazy(() => paint(384, 512, (c, w, h) => { // 결재 서류
+        c.fillStyle = '#fffef8'; c.fillRect(0, 0, w, h);
+        c.strokeStyle = '#cbd5e1'; c.lineWidth = 6; c.strokeRect(3, 3, w - 6, h - 6);
+        c.fillStyle = '#1e293b'; c.fillRect(36, 40, 170, 22);
+        c.strokeStyle = '#475569'; c.lineWidth = 3; for (let i = 0; i < 3; i++) c.strokeRect(236 + i * 38, 34, 38, 52); // 결재란
+        c.fillStyle = '#94a3b8'; for (let i = 0; i < 6; i++) c.fillRect(36, 116 + i * 24, i % 3 === 2 ? 190 : 312, 9);
+        ['#38bdf8', '#f43f5e', '#facc15', '#34d399'].forEach((k, i) => { c.fillStyle = k; const b = [66, 104, 50, 128][i]; c.fillRect(52 + i * 48, 430 - b, 32, b); });
+        c.fillStyle = '#1e293b'; c.fillRect(40, 430, 210, 4);
+        c.strokeStyle = 'rgba(225,29,72,0.9)'; c.lineWidth = 9; c.beginPath(); c.arc(306, 392, 42, 0, 7); c.stroke(); c.beginPath(); c.moveTo(284, 392); c.lineTo(301, 410); c.lineTo(330, 374); c.stroke();
+      }));
+      const coffeeSplats = lazy(() => [0, 1].map(() => paint(256, 256, (c, w) => { splat(c, w, 'rgba(96,52,20,0.72)', 12); c.fillStyle = 'rgba(150,92,44,0.4)'; blob(c, w * 0.48, w * 0.47, w * 0.13, 0.25); })));
+      const tofuSplats = lazy(() => [0, 1].map(() => paint(256, 256, (c, w) => {
+        splat(c, w, 'rgba(255,250,232,0.95)', 11);
+        for (let i = 0; i < 16; i++) { c.fillStyle = pick(['#fffdf2', '#efe5c8', '#fff8e0']); blob(c, w / 2 + rand(-46, 46), w / 2 + rand(-46, 46), rand(7, 17), 0.3); }
+        c.strokeStyle = 'rgba(190,172,128,0.5)'; c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(w / 2 + rand(-40, 40), w / 2 + rand(-40, 40), rand(8, 18), 0, 2.4); c.stroke(); }
+      })));
+      const sauceSplats = lazy(() => [0, 1].map(() => paint(256, 256, (c, w) => { splat(c, w, 'rgba(110,40,12,0.86)', 12); c.fillStyle = 'rgba(196,96,34,0.5)'; blob(c, w * 0.47, w * 0.46, w * 0.11, 0.3); speckle(c, w * 0.4, w * 0.4, 0, ['#fff'], 1, 2); for (let i = 0; i < 16; i++) { c.fillStyle = '#f6e3b4'; c.beginPath(); c.ellipse(w / 2 + rand(-50, 50), w / 2 + rand(-50, 50), 5, 3, rand(0, 3), 0, 7); c.fill(); } })));
+      const greaseMark = lazy(() => paint(192, 320, (c, w, h) => { // 번들번들 기름 자국
+        c.fillStyle = 'rgba(255,206,96,0.42)'; c.save(); c.scale(1, h / w); blob(c, w / 2, w / 2, w * 0.36, 0.12); c.restore();
+        c.fillStyle = 'rgba(255,236,176,0.5)'; for (let i = 0; i < 12; i++) blob(c, w / 2 + rand(-44, 44), h / 2 + rand(-90, 90), rand(5, 15), 0.1);
+      }));
+      const paddleMark = lazy(() => paint(192, 192, (c, w) => {
+        c.fillStyle = 'rgba(225,60,72,0.3)'; c.beginPath(); c.arc(96, 96, 84, 0, 7); c.fill(); c.strokeStyle = 'rgba(200,30,52,0.6)'; c.lineWidth = 6; c.stroke();
+        c.fillStyle = 'rgba(200,30,52,0.5)'; for (let x = 22; x < w; x += 15) for (let y = 22; y < w; y += 15) if (Math.hypot(x - 96, y - 96) < 76) { c.beginPath(); c.arc(x, y, 3.4, 0, 7); c.fill(); }
+      }));
+      const stampMarks = {};
+      function stampMark() { // 언어별 '반려' 도장
+        const l = state.lang;
+        return stampMarks[l] || (stampMarks[l] = paint(320, 160, (c, w, h) => {
+          c.strokeStyle = c.fillStyle = 'rgba(220,24,56,0.88)'; c.lineWidth = 11; c.beginPath(); c.roundRect(12, 12, w - 24, h - 24, 18); c.stroke();
+          c.textAlign = 'center'; c.textBaseline = 'middle'; fitText(c, I18N[l].docStamp, w - 66, 92, 30); c.fillText(I18N[l].docStamp, w / 2, h / 2 + 5);
+          c.globalCompositeOperation = 'destination-out'; speckle(c, w, h, 130, ['rgba(0,0,0,0.6)'], 2, 5);
+        }));
+      }
+
+      Object.assign(KINDS, {
+        ball:  makeKind(new THREE.SphereGeometry(1, 18, 14), std({ roughness: 0.4, clearcoat: 0.4 }), 30),
+        paper: makeKind(new THREE.PlaneGeometry(0.72, 1), std({ roughness: 0.85, side: THREE.DoubleSide }), 60),
+        curd:  makeKind(new THREE.IcosahedronGeometry(0.8, 1), std({ roughness: 0.45, clearcoat: 0.4 }), 90),
+      });
+
+      // 모서리가 둥근 덩어리 (고기·두부)
+      function lump(rx, ry, rz, e, bump, seg = 40) {
+        const g = new THREE.SphereGeometry(1, seg, Math.round(seg * 0.7)), p = g.attributes.position, f = (v) => Math.sign(v) * Math.pow(Math.abs(v), e);
+        for (let i = 0; i < p.count; i++) {
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + bump * (Math.sin(x * 9 + y * 7) * Math.cos(z * 8 + y * 5) + 0.6 * Math.sin(x * 17 + z * 19 + y * 13));
+          p.setXYZ(i, f(x) * rx * n, f(y) * ry * n, f(z) * rz * n);
+        }
+        g.computeVertexNormals(); return g;
+      }
+      function foodMat(tex, t, o) { // 음식은 진화해도 질감을 유지하고 빛깔만 바뀜
+        const m = std(Object.assign({ map: tex, color: [0xffffff, 0xffffff, 0xffffff, 0xffe08a, 0xc9f7ff, 0xffd6f5][t], roughness: 0.4, clearcoat: 0.6, clearcoatRoughness: 0.2, metalness: t === 3 ? 0.3 : 0 }, o || {}));
+        if (t >= 3) { m.emissive.setHex([0, 0, 0, 0x7a4a00, 0x0b6f8a, 0x8a1a6b][t]); m.emissiveIntensity = 0.35; }
+        if (t === 5) m.iridescence = 1;
+        return m;
+      }
+      function galbiGeo() { // 뼈에 두툼하게 붙은 갈빗살: 울퉁불퉁하고 아래로 갈수록 좁아짐
+        const g = lump(0.21, 0.42, 0.4, 0.62, 0.03, 60), p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = (y + 0.42) / 0.84;
+          const cut = Math.abs(((k * 4.2) % 1) - 0.5) < 0.1 && x > 0 ? 0.86 : 1; // 칼집
+          p.setXYZ(i, x * (0.72 + 0.4 * k) * cut, y + Math.sin(z * 9) * 0.045, z * (0.68 + 0.42 * k) + Math.sin(y * 11) * 0.03);
+        }
+        g.computeVertexNormals(); return g;
+      }
+      const boneMat = (t) => skin({ color: 0xf0d6a8, roughness: 0.5 }, t);
+
+      Object.assign(BUILD, {
+        paddle(g, t) {
+          const disc = (r, h, mat, x) => { const m = mesh(new THREE.CylinderGeometry(r, r, h, 48), mat, x, 1.0, 0); m.rotation.z = Math.PI / 2; m.scale.x = 1.07; return m; };
+          const wood = skin({ map: woodTex, color: 0xf0c48a, roughness: 0.55 }, t);
+          g.add(disc(0.385, 0.05, wood, 0));
+          g.add(disc(0.375, 0.026, std({ color: [0xdc2626, 0xdc2626, 0xe11d48, 0xf97316, 0x0ea5e9, 0xd946ef][t], roughness: 0.62, clearcoat: t ? 0.4 : 0.1 }), 0.037));
+          g.add(disc(0.375, 0.026, std({ color: 0x18181b, roughness: 0.7 }), -0.037));
+          const neck = mesh(new THREE.CylinderGeometry(0.21, 0.062, 0.26, 28), wood, 0, 0.58, 0); neck.scale.x = 0.28; g.add(neck);
+          const grip = mesh(new THREE.CylinderGeometry(0.062, 0.078, 0.5, 24), skin({ map: woodTex, color: 0xb9743a, roughness: 0.5 }, t), 0, 0.27, 0); grip.scale.x = 0.72; g.add(grip);
+          const rim = mesh(new THREE.TorusGeometry(0.388, 0.017, 10, 56), trim(t, 0x1e3a8a), 0, 1.0, 0); rim.rotation.y = Math.PI / 2; rim.scale.y = 1.07; g.add(rim);
+        },
+        golf(g, t) {
+          g.add(mesh(new THREE.CylinderGeometry(0.026, 0.02, 1.25, 16), trim(Math.max(t, 2)), 0, 0.72, 0));
+          g.add(mesh(new THREE.CylinderGeometry(0.05, 0.036, 0.46, 18), std({ color: 0x1e293b, roughness: 0.85 }), 0, 0.23, 0));
+          for (let i = 0; i < 5; i++) { const r = mesh(new THREE.TorusGeometry(0.046 - i * 0.002, 0.007, 6, 18), std({ color: 0xf8fafc, roughness: 0.6 }), 0, 0.08 + i * 0.075, 0); r.rotation.x = Math.PI / 2; g.add(r); }
+          const hg = new THREE.SphereGeometry(1, 40, 28), p = hg.attributes.position; // 앞면이 평평한 드라이버 헤드
+          for (let i = 0; i < p.count; i++) p.setXYZ(i, Math.min(0.42, p.getX(i)) * 0.3, p.getY(i) * 0.17, p.getZ(i) * 0.3);
+          hg.computeVertexNormals();
+          g.add(mesh(hg, skin({ color: 0xb91c1c, roughness: 0.22, metalness: 0.3, clearcoat: 1 }, t), -0.03, 1.4, 0.16));
+          const face = mesh(new THREE.CylinderGeometry(0.135, 0.135, 0.03, 36), std({ color: 0xcbd5e1, metalness: 0.9, roughness: 0.25 }), 0.1, 1.4, 0.16); face.rotation.z = Math.PI / 2; face.scale.z = 1.75; g.add(face);
+          [-0.05, 0, 0.05].forEach((y) => g.add(mesh(new THREE.BoxGeometry(0.008, 0.012, 0.3), std({ color: 0x475569, roughness: 0.5 }), 0.117, 1.4 + y, 0.16)));
+        },
+        papercup(g, t) {
+          const cup = skin({ color: 0xffffff, roughness: 0.75, side: THREE.DoubleSide }, t); cup.side = THREE.DoubleSide;
+          g.add(mesh(new THREE.CylinderGeometry(0.27, 0.19, 0.62, 44, 1, true), cup, 0, 0.36, 0), mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.02, 40), cup, 0, 0.06, 0));
+          const sleeve = mesh(new THREE.CylinderGeometry(0.255, 0.218, 0.28, 44, 1, true), std({ color: [0xb07a45, 0xb8692e, 0x94a3b8, 0xd97706, 0x0891b2, 0xc026d3][t], roughness: 0.9 }), 0, 0.37, 0); g.add(sleeve);
+          const lip = mesh(new THREE.TorusGeometry(0.272, 0.02, 10, 48), trim(t), 0, 0.67, 0); lip.rotation.x = Math.PI / 2; g.add(lip);
+          g.add(mesh(new THREE.CylinderGeometry(0.255, 0.25, 0.02, 40), std({ color: 0x5b3216, roughness: 0.12, clearcoat: 1 }), 0, 0.6, 0));
+          const foam = mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 36), std({ color: 0xe8c79a, roughness: 0.6 }), 0, 0.605, 0); foam.rotation.x = Math.PI / 2; foam.scale.z = 0.4; g.add(foam);
+          const s = new THREE.Shape(); s.moveTo(0, -0.07); s.bezierCurveTo(-0.13, 0.02, -0.06, 0.1, 0, 0.045); s.bezierCurveTo(0.06, 0.1, 0.13, 0.02, 0, -0.07);
+          const heart = mesh(new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false }), std({ color: 0xfff7ed, roughness: 0.7 }), 0, 0.37, 0.236); heart.rotation.x = -0.12; g.add(heart);
+        },
+        docs(g, t) {
+          const list = [], tint = new THREE.Color([0xffffff, 0xffffff, 0xf1f5f9, 0xffe9a8, 0xd2f8ff, 0xffdcf6][t]);
+          for (let i = 0; i < 8; i++) {
+            const s = new THREE.PlaneGeometry(1, 1, 5, 14), p = s.attributes.position, rot = i === 7 ? 0 : rand(-0.09, 0.09), k = i / 7;
+            for (let j = 0; j < p.count; j++) {
+              const z = -p.getX(j) * 0.82, y = p.getY(j) + 0.5, sp = 0.05 + y * 0.2;
+              p.setXYZ(j, (k - 0.5) * sp + Math.sin(y * 5 + i) * 0.012 * y, 0.1 + y * 1.1, z + y * rot);
+            }
+            list.push({ g: s, c: tint.clone().multiplyScalar(0.8 + 0.2 * k) });
+          }
+          const geo = mergeGeos(list), mat = std({ map: docTex(), vertexColors: true, roughness: 0.8, side: THREE.DoubleSide });
+          if (t >= 3) { mat.emissive.setHex([0, 0, 0, 0x7a4a00, 0x0b6f8a, 0x8a1a6b][t]); mat.emissiveIntensity = 0.3; }
+          const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; g.add(m); setFloppy(g, geo, 1.2);
+          g.add(mesh(new THREE.BoxGeometry(0.13, 0.12, 0.4), skin({ color: 0x1e293b, roughness: 0.35 }, t), 0, 0.12, 0)); // 집게
+          [-1, 1].forEach((s) => { const r = mesh(new THREE.TorusGeometry(0.075, 0.014, 8, 24), trim(Math.max(2, t)), s * 0.05, 0.02, 0); r.rotation.y = Math.PI / 2; g.add(r); });
+        },
+        tofu(g, t) {
+          const body = mesh(lump(0.36, 0.25, 0.33, 0.32, 0.004, 48), skin({ color: 0xfffaea, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 }, t), 0, 0.36, 0); g.add(body);
+          const line = std({ color: t === 3 ? 0xb45309 : 0xd8c9a0, roughness: 0.9 });
+          [-0.1, 0.1].forEach((o) => { g.add(mesh(new THREE.BoxGeometry(0.62, 0.012, 0.014), line, 0, 0.607, o)); g.add(mesh(new THREE.BoxGeometry(0.014, 0.012, 0.56), line, o, 0.607, 0)); });
+          const soy = mesh(lump(0.17, 0.03, 0.15, 1, 0.1, 22), std({ color: 0x6b2c0e, roughness: 0.1, clearcoat: 1 }), 0, 0.62, 0.02); g.add(soy); // 양념장
+          for (let i = 0; i < 7; i++) { const a = i * 2.4, r = mesh(new THREE.TorusGeometry(0.032, 0.013, 7, 14), std({ color: i % 2 ? 0x4d9a2a : 0x8cc152, roughness: 0.4 }), Math.cos(a) * 0.1, 0.655, Math.sin(a) * 0.09); r.rotation.x = Math.PI / 2 + rand(-0.4, 0.4); g.add(r); }
+          const plate = mesh(new THREE.CylinderGeometry(0.5, 0.36, 0.07, 48), skin({ color: 0x93c5fd, roughness: 0.2, clearcoat: 1 }, t), 0, 0.075, 0); g.add(plate); g.userData.plate = plate;
+        },
+        galbi(g, t) {
+          const c = new THREE.CatmullRomCurve3([new V3(0.02, 0, 0), new V3(-0.02, 0.45, 0), new V3(-0.04, 0.95, 0), new V3(0, 1.58, 0)]);
+          const b = new THREE.Mesh(new THREE.TubeGeometry(c, 30, 0.07, 14), boneMat(t)); b.scale.z = 2.1; g.add(b);
+          [[0.02, 0], [0, 1.58]].forEach(([x, y]) => { const k = mesh(new THREE.SphereGeometry(0.105, 20, 16), boneMat(t), x, y, 0); k.scale.set(0.95, 0.75, 1.85); g.add(k); });
+          g.add(mesh(galbiGeo(), foodMat(grillTex(), t, { roughness: 0.45, clearcoat: 0.45 }), 0.05, 1.0, 0.05));
+          if (t >= 1) { const r = mesh(new THREE.TorusGeometry(0.1, 0.024, 10, 32), trim(t), -0.01, 0.36, 0); r.rotation.x = Math.PI / 2; r.scale.y = 1.75; g.add(r); }
+        },
+        samgyup(g, t) {
+          const list = [], white = new THREE.Color([0xffffff, 0xffffff, 0xffffff, 0xffe08a, 0xc9f7ff, 0xffd6f5][t]);
+          [0, 1].forEach((k) => {
+            const s = new THREE.BoxGeometry(0.05, 1, 1, 1, 26, 10), p = s.attributes.position;
+            for (let i = 0; i < p.count; i++) {
+              const x = p.getX(i), v = p.getY(i) + 0.5, u = p.getZ(i), len = 1.3 - k * 0.12;
+              p.setXYZ(i, x + (k - 0.5) * 0.09 + Math.sin(v * 15 + k * 2 + u * 2) * 0.03 * v, 0.12 + v * len, u * (0.46 + Math.sin(v * 9 + k) * 0.035) + (k - 0.5) * 0.09 * v);
+            }
+            list.push({ g: s, c: white.clone().multiplyScalar(k ? 1 : 0.86) });
+          });
+          const geo = mergeGeos(list), m = new THREE.Mesh(geo, foodMat(porkTex(), t, { vertexColors: true, roughness: 0.2, clearcoat: 1, side: THREE.DoubleSide })); m.frustumCulled = false; g.add(m); setFloppy(g, geo, 1.35);
+          [-1, 1].forEach((s) => { // 고기 집게
+            const arm = mesh(new THREE.BoxGeometry(0.03, 0.62, 0.13), trim(Math.max(2, t)), s * 0.085, -0.08, 0); arm.rotation.z = s * -0.05; g.add(arm);
+            g.add(mesh(new THREE.BoxGeometry(0.05, 0.07, 0.3), arm.material, s * 0.065, 0.2, 0));
+          });
+          const cap = mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.14, 24, 1, false, 0, Math.PI), trim(Math.max(2, t)), 0, -0.39, 0); cap.rotation.x = Math.PI / 2; cap.rotation.z = Math.PI; g.add(cap);
+        },
+        drumstick(g, t) {
+          g.add(mesh(new THREE.CylinderGeometry(0.062, 0.05, 0.62, 18), boneMat(t), 0, 0.33, 0));
+          [-1, 1].forEach((s) => g.add(mesh(new THREE.SphereGeometry(0.082, 20, 16), boneMat(t), s * 0.055, 0.04, 0)));
+          const prof = new THREE.SplineCurve([[0.05, 0.44], [0.12, 0.5], [0.17, 0.66], [0.29, 0.9], [0.335, 1.1], [0.27, 1.32], [0.12, 1.42], [0.001, 1.44]].map((q) => new THREE.Vector2(q[0], q[1]))).getPoints(38).map((q) => new THREE.Vector2(Math.max(0.001, q.x), q.y));
+          const geo = new THREE.LatheGeometry(prof, 48), p = geo.attributes.position;
+          for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), n = 1 + 0.05 * Math.sin(x * 26 + y * 17) * Math.cos(z * 24 + y * 11) + 0.03 * Math.sin(x * 51 + z * 47 + y * 43); p.setXYZ(i, x * n, y, z * n); }
+          geo.computeVertexNormals();
+          const mat = foodMat(crustTex(), t, { roughness: 0.55, clearcoat: 0.45, side: THREE.DoubleSide }); mat.bumpMap = crustTex(); mat.bumpScale = 2; g.add(new THREE.Mesh(geo, mat));
+          for (let i = 0; i < 9; i++) { const a = (i / 9) * 6.283, f = mesh(new THREE.TorusGeometry(0.035, 0.012, 6, 14), t ? trim(t) : std({ color: 0xffffff, roughness: 0.8 }), Math.cos(a) * 0.085, 0.24, Math.sin(a) * 0.085); f.rotation.y = -a; g.add(f); } // 종이 장식
+          const wrap = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.13, 20), t ? trim(t) : std({ color: 0xffffff, roughness: 0.8 }), 0, 0.16, 0); g.add(wrap);
+        },
+      });
+
+      Object.assign(IMPACT, {
+        paddle(H, n, c, hit) {
+          addDecal(hit, paddleMark(), { w: 0.62, h: 0.62 });
+          burst('ball', c.crit ? 5 : 2, H, n, { speed: [2.6, 5.4], up: 2.4, spread: 0.8, size: [0.07, 0.076], colors: [0xffffff, 0xfb923c], life: [1.2, 1.9], g: 8 });
+          ring(H, n, 0xffffff, 0.7, 0.18); puff(H, n, 2, 0xffffff, 0.4);
+        },
+        golf(H, n, c, hit) {
+          addDecal(hit, weltMark, { w: 0.42, h: 0.42 });
+          burst('ball', 1, H, n, { speed: [5, 7.5], up: 3, spread: 0.35, size: [0.062, 0.066], colors: [0xffffff], life: [1.1, 1.6], g: 9 });
+          burst('leaf', c.crit ? 16 : 9, H, n, { speed: [1.6, 4.4], up: 2.4, size: [0.022, 0.05], colors: [0x4d9a2a, 0x2f7d1f, 0x8cc152], life: [0.8, 1.5], drag: 1.2 }); // 잔디
+          burst('flake', 6, H, n, { speed: [1.4, 3.6], up: 1.6, size: [0.02, 0.045], colors: [0x6b4423, 0x8a5a33], life: [0.6, 1.1] });
+          ring(H, n, 0xffffff, 1.4, 0.26); burst('spark', 7, H, n, { speed: [5, 9], size: [0.03, 0.045], colors: [0xffffff, 0xfff3c4], life: [0.12, 0.26], g: 5, stretch: 0.45 }); flash(H, 0xffffff, 6);
+        },
+        papercup(H, n, c, hit) {
+          addDecal(hit, pick(coffeeSplats()), { w: rand(0.78, 1), h: rand(0.78, 1), rot: rand(-0.4, 0.4), wet: true, drip: 0.6 });
+          burst('drop', c.crit ? 28 : 18, H, n, { speed: [1.6, 5], up: 1.8, size: [0.02, 0.055], colors: [0x5b3216, 0x7a4a22, 0x9c6a38], life: [0.9, 1.5], floor: 'splat', stretch: 0.16, g: 12 });
+          burst('paper', 4, H, n, { speed: [1.4, 3.4], up: 1.6, size: [0.09, 0.17], colors: [0xffffff, 0xf1e6d6, 0xb07a45], life: [1, 1.7], g: 6, drag: 1.6, flutter: 3 });
+          puff(H, n, 4, 0xffffff, 0.6); // 김
+        },
+        docs(H, n, c, hit) {
+          rig.flexV += 16;
+          addDecal(hit, stampMark(), { w: 0.7, h: 0.35, rot: rand(-0.5, 0.5) });
+          burst('paper', c.crit ? 16 : 9, H, n, { speed: [1.6, 4], up: 2.6, size: [0.17, 0.3], colors: [0xffffff, 0xfefce8, 0xe0f2fe], life: [1.6, 2.6], g: 2.6, drag: 1.9, flutter: 9, spin: 6 });
+          ring(H, n, 0xffffff, 0.7, 0.18);
+        },
+        tofu(H, n, c, hit) {
+          addDecal(hit, pick(tofuSplats()), { w: rand(0.7, 0.92), h: rand(0.7, 0.92), rot: rand(-0.6, 0.6), wet: true, drip: 0.35 });
+          burst('curd', c.crit ? 26 : 17, H, n, { speed: [1.2, 4.2], up: 1.6, size: [0.03, 0.09], colors: [0xfffaea, 0xfff4d6, 0xffffff], life: [0.9, 1.6], g: 12, spin: 6 });
+          burst('drop', 7, H, n, { speed: [1.4, 3.8], up: 1.2, size: [0.014, 0.03], colors: [0xfff8e0, 0x6b2c0e], life: [0.8, 1.2], floor: 'splat', stretch: 0.14 });
+          burst('scallion', 3, H, n, { speed: [1.4, 3.4], up: 2, size: [0.028, 0.04], colors: [0x5da032, 0x8cc152], life: [1, 1.5] });
+        },
+        galbi(H, n, c, hit) {
+          addDecal(hit, pick(sauceSplats()), { w: rand(0.7, 0.9), h: rand(0.7, 0.9), rot: rand(-0.4, 0.4), wet: true, drip: 0.45 });
+          burst('drop', c.crit ? 20 : 12, H, n, { speed: [1.8, 5], up: 1.4, size: [0.02, 0.05], colors: [0x6e280c, 0x9a4316, 0xc46022], life: [0.9, 1.5], floor: 'splat', stretch: 0.15, g: 12 });
+          burst('flake', 10, H, n, { speed: [1.6, 4], up: 1.6, size: [0.014, 0.026], colors: [0xf6e3b4, 0xfff1cf], life: [0.7, 1.2] }); // 참깨
+          burst('curd', 3, H, n, { speed: [1.6, 3.6], up: 2, size: [0.035, 0.07], colors: [0x8a3c17, 0x5c2210], life: [0.9, 1.5] });
+          ring(H, n, 0xfdba74, 1.2, 0.26); puff(H, n, 5, 0xe7e0d8, 0.8); flash(H, 0xffb066, 5);
+        },
+        samgyup(H, n, c, hit) {
+          rig.flexV += 24;
+          addDecal(hit, greaseMark(), { w: 0.52, h: 0.88, rot: rand(-0.9, 0.5), wet: true });
+          burst('drop', c.crit ? 24 : 14, H, n, { speed: [1.6, 5], up: 1.8, size: [0.013, 0.036], colors: [0xffd36b, 0xffe9a8, 0xf5b13c], life: [0.8, 1.3], floor: 'splat', stretch: 0.18, g: 11 });
+          burst('spark', 5, H, n, { speed: [2, 4.5], up: 1, size: [0.02, 0.03], colors: [0xffe9a8, 0xffffff], life: [0.15, 0.3], g: 5, stretch: 0.3 });
+          puff(H, n, 6, 0xf1f5f9, 0.75); ring(H, n, 0xfecaca, 0.8, 0.2);
+        },
+        drumstick(H, n, c, hit) {
+          addDecal(hit, greaseMark(), { w: 0.5, h: 0.6, rot: rand(0, 6), wet: true });
+          burst('flake', c.crit ? 28 : 18, H, n, { speed: [1.6, 5], up: 1.8, size: [0.02, 0.06], colors: [0xf5b654, 0xd98a2b, 0xa8580e, 0xffd98c], life: [0.8, 1.4], spin: 14 }); // 튀김 부스러기
+          burst('curd', 5, H, n, { speed: [1.6, 3.8], up: 2, size: [0.03, 0.06], colors: [0xd98a2b, 0xfff0d6], life: [0.9, 1.4] });
+          puff(H, n, 3, 0xfff7ed, 0.6); ring(H, n, 0xfde68a, 0.9, 0.22);
+        },
+      });
+
+      // 던지는 도구(종이컵·두부)는 실제 모델이 날아감
+      function makeProjectile(id) {
+        const g = new THREE.Group(), m = makeWeapon(id, state.tier);
+        if (m.userData.plate) m.remove(m.userData.plate); // 접시는 두고 두부만
+        m.position.y = -0.36; g.add(m); return g;
+      }
+
+      // ============================================================
+      // 13-3. 추가 표적 6종 + 재질별 파편
+      // ============================================================
+      const lacquer = (o) => new THREE.MeshPhysicalMaterial(o);
+      const leatherTex = lazy(() => paint(512, 256, (c, w, h) => { c.fillStyle = '#fbf7ee'; c.fillRect(0, 0, w, h); softBlobs(c, w, h, 40, ['214,196,164', '255,255,255', '196,176,142'], 20, 70, 0.22); speckle(c, w, h, 900, ['rgba(150,130,100,0.13)', 'rgba(255,255,255,0.4)'], 1, 3); }));
+      const melonTex = lazy(() => paint(1024, 512, (c, w, h) => {
+        c.fillStyle = '#5fb548'; c.fillRect(0, 0, w, h);
+        softBlobs(c, w, h, 60, ['126,204,92', '66,150,54'], 30, 90, 0.4);
+        for (let i = 0; i < 10; i++) { // 지그재그 줄무늬
+          const x = (i / 10) * w + w / 20; c.fillStyle = 'rgba(16,68,30,0.95)';
+          [0, w, -w].forEach((ox) => {
+            const L = [], R = [];
+            for (let y = 0; y <= h; y += 8) { const j = Math.sin(y * 0.11 + i * 2) * 9 + Math.sin(y * 0.27 + i) * 6, wd = 17 + Math.sin(y * 0.19 + i * 3) * 7; L.push([ox + x + j - wd, y]); R.unshift([ox + x + j + wd, y]); }
+            c.beginPath(); L.concat(R).forEach(([a, b]) => c.lineTo(a, b)); c.fill();
+          });
+        }
+        const g = c.createRadialGradient(w * 0.25, h * 0.47, 20, w * 0.25, h * 0.47, 118); // 얼굴 자리는 연두색으로
+        g.addColorStop(0, 'rgba(190,232,140,0.97)'); g.addColorStop(0.72, 'rgba(176,224,126,0.9)'); g.addColorStop(1, 'rgba(150,208,110,0)');
+        c.fillStyle = g; c.fillRect(0, 0, w / 2, h);
+      }));
+      const cocoTex = lazy(() => paint(1024, 512, (c, w, h) => {
+        c.fillStyle = '#7a4a24'; c.fillRect(0, 0, w, h);
+        for (let i = 0; i < 1900; i++) { // 털 같은 섬유
+          c.strokeStyle = `rgba(${pick(['58,30,12', '150,98,54', '182,126,76', '96,58,28'])},${rand(0.3, 0.75)})`; c.lineWidth = rand(1, 3);
+          const x = Math.random() * w, y = Math.random() * h; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + rand(-10, 10), y + 24, x + rand(-14, 14), y + rand(34, 70)); c.stroke();
+        }
+        const g = c.createRadialGradient(w * 0.25, h * 0.47, 20, w * 0.25, h * 0.47, 112);
+        g.addColorStop(0, 'rgba(255,240,214,1)'); g.addColorStop(0.8, 'rgba(250,226,190,0.97)'); g.addColorStop(1, 'rgba(214,170,120,0)');
+        c.fillStyle = g; c.fillRect(0, 0, w / 2, h);
+      }));
+      const basaltTex = lazy(() => paint(512, 512, (c, w, h) => { // 구멍 숭숭 현무암
+        c.fillStyle = '#868a91'; c.fillRect(0, 0, w, h);
+        softBlobs(c, w, h, 80, ['104,107,114', '150,153,158', '88,90,96'], 20, 70, 0.4);
+        for (let i = 0; i < 520; i++) { const x = Math.random() * w, y = Math.random() * h, r = Math.pow(Math.random(), 2.4) * 9 + 1.4; c.fillStyle = 'rgba(34,36,42,0.72)'; blob(c, x, y, r, 0.3); c.strokeStyle = 'rgba(190,194,200,0.3)'; c.lineWidth = 1.2; c.beginPath(); c.arc(x + 1, y + 1, r + 1, 0.2, 1.8); c.stroke(); }
+      }));
+      const starPrint = lazy(() => paint(256, 128, (c) => { c.fillStyle = '#1e3a8a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 62px sans-serif'; c.fillText('★ ★ ★', 128, 66); }));
+      function fleshCrack(rind, white, flesh, seeds) { // 금이 가며 속살이 드러남
+        return paint(256, 256, (c, w) => {
+          const jag = (k) => { c.beginPath(); for (let i = 0; i <= 22; i++) { const y = 18 + i * 10; c.lineTo(w / 2 + Math.sin(i * 1.3) * 16 - (Math.sin((i / 22) * Math.PI) * 34 + (i % 2) * 9) * k, y); } for (let i = 22; i >= 0; i--) { const y = 18 + i * 10; c.lineTo(w / 2 + Math.sin(i * 1.3) * 16 + (Math.sin((i / 22) * Math.PI) * 34 + (i % 2) * 9) * k, y); } c.closePath(); c.fill(); };
+          c.fillStyle = rind; jag(1.25); c.fillStyle = white; jag(1.02); c.fillStyle = flesh; jag(0.72);
+          if (seeds) for (let i = 0; i < 6; i++) { c.fillStyle = '#1c1917'; c.beginPath(); c.ellipse(w / 2 + Math.sin((54 + i * 28 - 18) / 10 * 1.3) * 16 + (i % 2 ? 9 : -9), 54 + i * 28, 4, 7, 0.3, 0, 7); c.fill(); }
+        });
+      }
+      const melonCrack = lazy(() => fleshCrack('#14532d', '#ecfccb', '#ef4444', true));
+      const cocoCrack = lazy(() => fleshCrack('#3a1e0c', '#8a5a33', '#fffdf5', false));
+
+      function buildExtraTarget(id, g, curvedFace) {
+        const add = (m, solid) => { if (solid === false) m.userData.solid = false; else m.castShadow = true; g.add(m); return m; };
+        const sphere = (r, mat, y, sy) => { const m = add(new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), mat)); m.position.y = y; if (sy) m.scale.y = sy; return m; };
+        const face = (r, span, theta, ref) => { const f = curvedFace(r, span, theta); f.position.copy(ref.position); f.scale.copy(ref.scale); g.add(f); };
+        if (id === 'baseball') {
+          const R = 1.06, b = sphere(R, lacquer({ map: leatherTex(), roughness: 0.55, clearcoat: 0.25, clearcoatRoughness: 0.5 }), 1.1);
+          const at = (t) => { const a = 0.42, th = Math.PI / 2 - (Math.PI / 2 - a) * Math.cos(t), ph = t / 2 + a * Math.sin(2 * t); return new V3(Math.sin(th) * Math.cos(ph), Math.cos(th), Math.sin(th) * Math.sin(ph)); };
+          const turn = new THREE.Euler(0.1, Math.PI * 0.25, Math.PI / 2), pts = [];
+          for (let i = 0; i < 160; i++) pts.push(at((i / 160) * Math.PI * 4).applyEuler(turn).multiplyScalar(R + 0.002));
+          const curve = new THREE.CatmullRomCurve3(pts, true), red = lacquer({ color: 0xc81e2c, roughness: 0.6 });
+          const seam = add(new THREE.Mesh(new THREE.TubeGeometry(curve, 260, 0.011, 6, true), lacquer({ color: 0xb9ab90, roughness: 0.9 })), false); seam.position.y = 1.1;
+          const N = 108, st = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.0135, 0.1, 3, 6), red, N * 2); // 붉은 V자 실밥
+          for (let i = 0; i < N; i++) {
+            const p = curve.getPointAt(i / N), tan = curve.getTangentAt(i / N), nn = p.clone().normalize(), side = new V3().crossVectors(nn, tan).normalize();
+            [-1, 1].forEach((s, k) => { const d = side.clone().multiplyScalar(s).addScaledVector(tan, 0.62).normalize(); Q1.setFromUnitVectors(new V3(0, 1, 0), d); st.setMatrixAt(i * 2 + k, M4.compose(p.clone().addScaledVector(d, 0.055).normalize().multiplyScalar(R + 0.008), Q1, S1.set(1, 1, 1))); });
+          }
+          st.position.y = 1.1; st.frustumCulled = false; add(st, false);
+          face(R, 0.4, 0.5, b);
+        } else if (id === 'pingpong') {
+          const R = 1.02, b = sphere(R, lacquer({ color: 0xff9d2e, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.35, sheen: 0.3 }), 1.06);
+          const seam = add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.006, 6, 90), lacquer({ color: 0xd97706, roughness: 0.6 })), false); seam.position.y = 1.06; seam.rotation.set(0.5, 0.9, 0);
+          const print = add(new THREE.Mesh(new THREE.SphereGeometry(R + 0.006, 24, 12, Math.PI * 0.38, Math.PI * 0.24, Math.PI * 0.17, Math.PI * 0.12), new THREE.MeshBasicMaterial({ map: starPrint(), transparent: true, depthWrite: false })), false); print.position.y = 1.06;
+          face(R, 0.42, 0.52, b);
+        } else if (id === 'golfball') {
+          const R = 0.98, geo = new THREE.SphereGeometry(R, 170, 120), p = geo.attributes.position, D = [], N = 300, ca = Math.cos(0.098), v = new V3();
+          for (let i = 0; i < N; i++) { const y = 1 - ((i + 0.5) / N) * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996; D.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+          for (let i = 0; i < p.count; i++) { // 딤플
+            v.fromBufferAttribute(p, i).divideScalar(R); let best = -1;
+            const mid = Math.floor(((1 - v.y) / 2) * N), lo = Math.max(0, mid - 34), hi = Math.min(N, mid + 34);
+            for (let k = lo; k < hi; k++) { const d = v.x * D[k][0] + v.y * D[k][1] + v.z * D[k][2]; if (d > best) best = d; }
+            if (best > ca) { const q = Math.acos(Math.min(1, best)) / 0.098; v.multiplyScalar(R - 0.02 * (1 - q * q)); p.setXYZ(i, v.x, v.y, v.z); }
+          }
+          geo.computeVertexNormals();
+          const b = add(new THREE.Mesh(geo, lacquer({ color: 0xf8fafc, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.08 }))); b.position.y = 1.36;
+          const wood = lacquer({ color: 0xe8b36a, roughness: 0.6 });
+          add(new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.12, 0.2, 36), wood)).position.y = 0.42;
+          add(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.07, 0.4, 24), wood)).position.y = 0.18;
+          const turf = add(new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.7, 0.07, 40), lacquer({ color: 0x4d9a2a, roughness: 0.95 }))); turf.position.y = 0.035;
+          face(R, 0.42, 0.5, b);
+        } else if (id === 'watermelon') {
+          const b = sphere(1.08, lacquer({ map: melonTex(), roughness: 0.24, clearcoat: 0.8, clearcoatRoughness: 0.15 }), 1.08, 0.98);
+          const stem = add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(0, 2.1, 0), new V3(0.02, 2.26, 0), new V3(0.14, 2.36, 0.03), new V3(0.25, 2.28, 0.05), new V3(0.2, 2.2, 0.06)]), 24, 0.034, 10), lacquer({ color: 0x5b7a2a, roughness: 0.8 })));
+          stem.userData.solid = false;
+          face(1.08, 0.42, 0.5, b);
+        } else if (id === 'coconut') {
+          const b = sphere(1.04, lacquer({ map: cocoTex(), bumpMap: cocoTex(), bumpScale: 3, roughness: 0.92 }), 1.1, 1.05);
+          const tuft = new THREE.InstancedMesh(new THREE.ConeGeometry(0.022, 0.4, 5), lacquer({ color: 0x8a5a33, roughness: 1 }), 46);
+          for (let i = 0; i < 46; i++) { const a = i * 2.4, r = 0.17 * Math.sqrt(i / 46), d = new V3(Math.cos(a) * r * 3.2, 1, Math.sin(a) * r * 3.2).normalize(); Q1.setFromUnitVectors(new V3(0, 1, 0), d); tuft.setMatrixAt(i, M4.compose(D1.set(Math.cos(a) * r, 2.24 + rand(0, 0.08), Math.sin(a) * r), Q1, S1.set(1, rand(0.6, 1.2), 1))); }
+          tuft.frustumCulled = false; add(tuft, false); tuft.castShadow = true;
+          face(1.04, 0.4, 0.5, b);
+        } else if (id === 'harubang') { // 제주 돌하루방
+          const tex = basaltTex(); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(3, 1.3); tex.needsUpdate = true;
+          const st = lacquer({ map: tex, bumpMap: tex, bumpScale: 3, roughness: 0.96 }), smooth = lacquer({ color: 0xb3b7be, roughness: 0.9 }), dark = lacquer({ color: 0x3b3e45, roughness: 1 });
+          const put = (geo, x, y, z, sx = 1, sy = 1, sz = 1, mat = st) => { const m = add(new THREE.Mesh(geo, mat)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); return m; };
+          put(new THREE.CylinderGeometry(0.62, 0.76, 1.22, 48), 0, 0.61, 0);
+          put(new THREE.SphereGeometry(0.64, 48, 40), 0, 1.58, 0, 1, 1.02, 0.95);
+          put(new THREE.CylinderGeometry(0.7, 0.75, 0.15, 48), 0, 2.03, 0);
+          put(new THREE.SphereGeometry(0.58, 40, 24, 0, 6.2832, 0, Math.PI / 2), 0, 2.09, 0, 1, 0.78, 1);
+          [-1, 1].forEach((s) => put(new THREE.SphereGeometry(0.16, 20, 16), s * 0.64, 1.56, 0, 0.55, 1.7, 0.8)); // 긴 귀
+          put(new THREE.SphereGeometry(0.17, 24, 18), 0, 1.5, 0.6, 0.82, 1.35, 0.8, smooth); put(new THREE.SphereGeometry(0.17, 24, 18), 0, 1.4, 0.64, 1.15, 0.62, 0.72, smooth); // 주먹코
+          const eyes = [-1, 1].map((s) => {
+            const rim = put(new THREE.TorusGeometry(0.165, 0.032, 10, 30), s * 0.27, 1.7, 0.53, 1, 1, 1, dark); rim.rotation.y = s * 0.42; rim.userData.solid = false;
+            const e = put(new THREE.SphereGeometry(0.15, 24, 18), s * 0.265, 1.7, 0.52, 1, 1, 0.7, smooth); return e;
+          });
+          const mouth = put(new THREE.SphereGeometry(0.16, 24, 16), 0, 1.2, 0.54, 1.45, 0.24, 0.45, dark); mouth.userData.solid = false;
+          const arm = (pts) => put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new V3(...q))), 24, 0.12, 14), 0, 0, 0);
+          arm([[-0.62, 1.0, 0.05], [-0.72, 0.8, 0.28], [-0.45, 0.78, 0.6], [-0.12, 0.84, 0.7]]); arm([[0.62, 1.0, 0.05], [0.76, 0.6, 0.3], [0.45, 0.44, 0.64], [0.1, 0.42, 0.74]]);
+          put(new THREE.SphereGeometry(0.17, 24, 16), -0.06, 0.85, 0.7, 1.25, 0.85, 0.55); put(new THREE.SphereGeometry(0.17, 24, 16), 0.04, 0.42, 0.76, 1.25, 0.85, 0.55);
+          g.userData.mood = (m) => {
+            const E = { normal: [1, 1], hit: [0.2, 0.2], dizzy: [0.42, 1.12] }[m] || [1, 1]; eyes.forEach((e, i) => { e.scale.y = E[i]; });
+            mouth.scale.set(m === 'hit' ? 0.8 : 1.45, m === 'hit' ? 0.85 : 0.24, 0.45); mouth.rotation.z = m === 'dizzy' ? 0.22 : 0;
+          };
+        }
+      }
+
+      // 반창고 자리: 새 표적은 눈·입을 가리지 않는 위치
+      const BANDAGE_AT = { harubang: [[-0.3, 0.62, 0.4], [0.36, 1.02, -0.5], [0.12, 2.3, 0.14]] };
+      ['baseball', 'pingpong', 'golfball', 'watermelon', 'coconut'].forEach((k) => { BANDAGE_AT[k] = [[-0.52, 1.68, 0.5], [0.74, 1.12, -1.2], [0.16, 2.0, 0.14]]; });
+
+      // 체력이 줄면 껍질이 갈라지는 표적
+      const cracks = [];
+      function buildCracks(id, g) {
+        cracks.length = 0;
+        const spec = { watermelon: [melonCrack, 0.9], coconut: [cocoCrack, 0.75], harubang: [() => crackMarks[0], 0.8], golfball: [() => crackMarks[1], 0.7], pingpong: [() => crackMarks[1], 0.75] }[id];
+        if (!spec) return;
+        (id === 'harubang' ? [[0.3, 2.25, -0.7, 0.62], [-0.2, 0.2, 0.5, 0.3]] : [[0.6, 1.72, -0.7, 0.62], [-0.68, 0.72, 0.5, 0.4], [0.62, 0.62, 0.9, 0.2]]).forEach(([x, y, rot, at]) => {
+          let d = null;
+          for (let k = 1; k > 0.3 && !d; k -= 0.15) {
+            raycaster.set(new V3(x * k * 0.78, (1.1 + (y - 1.1) * k) * 0.78, 6), new V3(0, 0, -1));
+            const r = raycaster.intersectObjects(g.children.filter((m) => m.isMesh && m.userData.solid !== false), false)[0];
+            if (r) d = addDecal(toHit(r), spec[0](), { w: spec[1], h: spec[1], rot, keep: true });
+          }
+          if (d) { d.mesh.visible = false; cracks.push({ mesh: d.mesh, at }); }
+        });
+      }
+
+      // 표적 재질에 맞는 파편
+      function targetDebris(H, n, k) {
+        const id = state.targetId, B = (kind, c, o) => burst(kind, c * k, H, n, Object.assign({ speed: [1.6, 4.4], up: 1.6, life: [0.7, 1.3] }, o));
+        if (id === 'watermelon') { B('drop', 7, { size: [0.02, 0.05], colors: [0xef4444, 0xf87171, 0xdc2626], floor: 'splat', stretch: 0.15 }); B('curd', 2, { size: [0.04, 0.08], colors: [0xef4444, 0xfb7185] }); B('flake', 3, { size: [0.025, 0.035], colors: [0x1c1917] }); }
+        else if (id === 'coconut') { B('splinter', 4, { size: [0.015, 0.03], colors: [0x7a4a24, 0xb67e4c], spin: 14 }); if (state.hp < state.maxHp * 0.75) B('drop', 5, { size: [0.018, 0.04], colors: [0xffffff, 0xf1f5f9], floor: 'splat', stretch: 0.15 }); }
+        else if (id === 'harubang') { B('shard', 4, { size: [0.03, 0.075], colors: [0x5b5e66, 0x7d8086, 0x3b3e45], life: [0.8, 1.4] }); puff(H, n, 2, 0xb4b7bd, 0.55); }
+        else if (id === 'baseball') { B('hair', 2, { size: [0.07, 0.12], colors: [0xc81e2c], g: 4, drag: 1.6 }); puff(H, n, 1, 0xe7d9bd, 0.45); }
+        else if (id === 'golfball') B('flake', 4, { size: [0.02, 0.045], colors: [0xffffff, 0xe2e8f0] });
+        else if (id === 'pingpong') B('flake', 3, { size: [0.02, 0.05], colors: [0xff9d2e, 0xffc27a] });
+      }
+
+      // ============================================================
       // 14. DOM REFERENCES & UI HELPERS
       // ============================================================
       const fxLayer = document.getElementById('fx-layer');
@@ -3008,6 +3648,7 @@
         const m = mood === 'rest' ? (state.hp / state.maxHp < 0.35 ? 'dizzy' : 'normal') : mood;
         if (state.targetId === 'boy') drawDollFace(boyFace, 'boy', m);
         else if (state.targetId === 'girl') drawDollFace(girlFace, 'girl', m);
+        else if (currentTargetMesh.userData.mood) currentTargetMesh.userData.mood(m);
         else if (!['notice', 'tv', 'fridge', 'pc'].includes(state.targetId)) drawDollFace(toyFace, 'toy', m);
       }
 
@@ -3078,6 +3719,7 @@
 
         // Progressive damage visuals
         bandages.forEach((b, i) => { b.visible = pct < 0.75 - i * 0.25; });
+        cracks.forEach((c) => { c.mesh.visible = pct < c.at; });
         dizzyStars.visible = pct < 0.5 && !state.isKO;
         if (state.targetId === 'tv') drawTVScreen(pct);
         if (state.targetId === 'pc') drawPCScreen(pct);
@@ -3154,7 +3796,7 @@
         const el = document.createElement('div');
         el.className = 'ono';
         el.textContent = pick(I18N[state.lang].ono[weapon]);
-        el.style.color = { hammer: '#f59e0b', slipper: '#0ea5e9', keyboard: '#475569', rubber: '#dc2626', bat: '#c2410c', toothpick: '#a16207', pen: '#1d4ed8', hair: '#7c2d12', kimchi: '#d62411' }[weapon];
+        el.style.color = { hammer: '#f59e0b', slipper: '#0ea5e9', keyboard: '#475569', rubber: '#dc2626', bat: '#c2410c', toothpick: '#a16207', pen: '#1d4ed8', hair: '#7c2d12', kimchi: '#d62411', paddle: '#dc2626', golf: '#15803d', papercup: '#7a4a22', docs: '#475569', tofu: '#a16207', galbi: '#9a3412', samgyup: '#e11d48', drumstick: '#c2700c' }[weapon];
         el.style.fontSize = `${(crit ? 44 : 32) + state.tier * 2}px`;
         el.style.setProperty('--r', `${rand(-16, 16)}deg`);
         fxLayer.querySelectorAll('.ono').forEach((b) => b.remove());
@@ -3223,6 +3865,7 @@
         const earned = (state.isFever ? 4 : isCrit ? 3 : 1) + Math.min(5, Math.floor(state.combo / 10));
         IMPACT[a.id](H, n, { crit: isCrit }, hit);
         tierImpact(H, n, isCrit);
+        targetDebris(H, n, isCrit ? 1.6 : 1);
         burst('coin', Math.min(7, Math.ceil(earned * 0.7)), H, n, { speed: [1.6, 3.4], up: 3, size: [0.055, 0.075], colors: [0xffffff], life: [0.7, 1.1], spin: 14 });
         playHitSFX(a.id, isCrit);
         addCoins(earned, at);
@@ -3401,8 +4044,9 @@
         const t = I18N[state.lang], c = new V3(0, 1.2, 0.6), up = new V3(0, 0.8, 0.5).normalize();
         burst('star', 26, c, up, { speed: [2.5, 7], up: 2, size: [0.06, 0.13], colors: [0xf43f5e, 0xfacc15, 0x38bdf8, 0x4ade80, 0xc084fc, 0xffffff], life: [0.9, 1.6] });
         for (let i = 0; i < 3; i++) ring(c, new V3(0, 0, 1), tierTint(), 1.6 + i, 0.6, i * 0.1);
+        for (let i = 0; i < 3; i++) targetDebris(c.clone().add(D1.set(rand(-0.4, 0.4), rand(-0.4, 0.4), 0)), up, 3);
         spawnSpeechBubble(t.koBubble);
-        const bonus = 15 + state.tier * 5; // KO 보너스
+        const bonus = 150 + state.tier * 50; // KO 보너스
         burst('coin', 24, c, up, { speed: [3, 6.5], up: 2.4, size: [0.07, 0.1], colors: [0xffffff], life: [1.1, 1.8], spin: 12 });
         addCoins(bonus, { x: window.innerWidth / 2, y: window.innerHeight * 0.45 });
         updateHUD();
@@ -3465,6 +4109,7 @@
       function startFromWelcome() {
         initAudio();
         state.started = true;
+        startBgm();
         welcomeInput.blur();
         const t = I18N[state.lang];
         const raw = welcomeInput ? welcomeInput.value.trim() : '';
@@ -3537,6 +4182,8 @@
       function selectWeapon(id) {
         if (id === state.weapon) return;
         document.querySelectorAll('.weapon-btn').forEach((b) => b.classList.toggle('active', b.dataset.weapon === id));
+        const on = document.querySelector(`.weapon-btn[data-weapon="${id}"]`), dock = on.parentElement;
+        if (dock.scrollWidth > dock.clientWidth + 4) dock.scrollTo({ left: on.offsetLeft - dock.clientWidth / 2 + on.offsetWidth / 2, behavior: 'smooth' });
         state.weapon = id;
         buildWeapon(id);
       }
@@ -3562,6 +4209,17 @@
         else if (/^[1-9]$/.test(e.key)) selectWeapon(WEAPON_IDS[e.key - 1]);
         else if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); triggerHit(window.innerWidth / 2 + rand(-60, 60), window.innerHeight * 0.48 + rand(-60, 60)); }
       });
+
+      function applyMusicIcon() { const b = document.getElementById('music-btn'); b.classList.toggle('is-off', !bgm.on); b.setAttribute('aria-pressed', bgm.on); }
+      document.getElementById('music-btn').addEventListener('click', () => {
+        bgm.on = !bgm.on;
+        applyMusicIcon();
+        startBgm();
+        showToast(I18N[state.lang].musicModes[bgm.on ? 0 : 1]);
+        try { localStorage.setItem('iloveyou-game-music', bgm.on ? 'on' : 'off'); } catch (e) {}
+      });
+      try { bgm.on = localStorage.getItem('iloveyou-game-music') !== 'off'; } catch (e) {}
+      applyMusicIcon();
 
       document.getElementById('sfx-btn').addEventListener('click', (e) => {
         state.sfxMuted = !state.sfxMuted;
